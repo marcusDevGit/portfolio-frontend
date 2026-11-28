@@ -217,6 +217,12 @@ export function HeroSection() {
         >
           <a
             href="#projects"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("projects")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-(--accent-cyan) text-[#050816] font-display font-semibold text-sm uppercase tracking-widest hover:shadow-[0_0_24px_4px_rgba(0,209,255,0.4)] transition-all duration-300"
           >
             Ver Projetos
@@ -224,6 +230,12 @@ export function HeroSection() {
           </a>
           <a
             href="#contact"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("contact")
+                ?.scrollIntoView({ behavior: "smooth" });
+            }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-(--border-bright) text-(--text-primary) font-display font-semibold text-sm uppercase tracking-widest hover:border-(--border-bright) hover:text-(--text-primary) transition-all duration-300"
           >
             Entrar em Contato

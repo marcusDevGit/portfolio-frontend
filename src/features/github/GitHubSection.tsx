@@ -120,8 +120,8 @@ export function GitHubSection() {
                 </div>
               </div>
               {/* Linha Inferior: Último Commit (Ocupando largura total) */}
-              <div className="bg-white/2 border border-white/5 rounded-2xl p-6 sm:p-8 flex flex-col">
-                <h3 className="font-display text-sm font-bold text-zinc-400 uppercase tracking-widest mb-8 text-center">
+              <div className="bg-white/2 border border-white/5 rounded-2xl p-6 sm:p-8 flex flex-col min-h-[280px] sm:min-h-[320px] justify-between">
+                <h3 className="font-display text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 text-center">
                   Último Commit
                 </h3>
                 {latestRepo ? (
@@ -131,7 +131,7 @@ export function GitHubSection() {
                     rel="noreferrer"
                     onMouseEnter={() => setHovering(true)}
                     onMouseLeave={() => setHovering(false)}
-                    className="group max-w-3xl mx-auto w-full p-6 sm:p-8 rounded-xl border border-(--border-subtle) bg-(--bg-card) hover:bg-(--bg-card) hover:border-(--accent-cyan)/50 transition-all flex flex-col"
+                    className="group max-w-3xl mx-auto w-full flex-1 p-6 sm:p-8 rounded-xl border border-(--border-subtle) bg-(--bg-card) hover:bg-(--bg-card) hover:border-(--accent-cyan)/50 transition-all flex flex-col justify-between"
                   >
                     <h4 className="text-(--text-primary) font-bold text-xl mb-3 group-hover:text-(--accent-cyan) transition-colors">
                       {latestRepo.name}

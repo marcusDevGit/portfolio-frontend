@@ -1,8 +1,10 @@
 import { useEffect, useRef } from "react";
 import { useEasterEggStore } from "../../stores/useEasterEggStore";
+import { useThemeStore } from "../../stores/useThemeStore";
 
 export function MatrixRain() {
   const isMatrixActive = useEasterEggStore((state) => state.isMatrixActive);
+  const theme = useThemeStore((state) => state.theme);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -24,8 +26,12 @@ export function MatrixRain() {
 
     let drops: number[] = Array(columns).fill(1);
 
+    const isLight = theme === "light";
+
     const draw = () => {
-      ctx.fillStyle = "rgba(5, 8, 22, 0.06)";
+      ctx.fillStyle = isLight
+        ? "rgba(248, 250, 252, 0.12)"
+        : "rgba(5, 8, 22, 0.06)";
       ctx.fillRect(0, 0, width, height);
 
       ctx.font = `${fontSize}px monospace`;
@@ -36,10 +42,16 @@ export function MatrixRain() {
         );
 
         const isFirstChar = Math.random() > 0.98;
-        ctx.fillStyle = isFirstChar ? "#FFFFFF" : "#00D1FF";
+        ctx.fillStyle = isLight
+          ? isFirstChar
+            ? "#0F172A"
+            : "#0284C7"
+          : isFirstChar
+            ? "#FFFFFF"
+            : "#00D1FF";
 
         ctx.shadowBlur = isFirstChar ? 10 : 0;
-        ctx.shadowColor = "#00D1FF";
+        ctx.shadowColor = isLight ? "#0284C7" : "#00D1FF";
 
         const x = i * fontSize;
         const y = drops[i] * fontSize;
@@ -72,7 +84,7 @@ export function MatrixRain() {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
     };
-  }, [isMatrixActive]);
+  }, [isMatrixActive, theme]);
 
   useEffect(() => {
     if (!isMatrixActive) return;
@@ -93,7 +105,9 @@ export function MatrixRain() {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 z-0 pointer-events-none transition-opacity duration-1000 animate-fade-in bg-[#050816]/95"
+      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-1000 animate-fade-in ${
+        theme === "light" ? "bg-slate-50/95" : "bg-[#050816]/95"
+      }`}
     />
   );
 }

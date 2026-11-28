@@ -16,13 +16,27 @@ export function Navbar() {
   const setHovering = useCursorStore((state) => state.setHovering);
   const { theme, toggleTheme } = useThemeStore();
 
-  function handleNavLinkClick() {
-    setIsMenuOpen(false)
+  function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    e.preventDefault();
+    setIsMenuOpen(false);
+
+    if (href === "#") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const targetId = href.replace(/^#/, "");
+    document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth" });
   }
+
   return (
     <header className="fixed top-0 md:top-6 left-0 right-0 z-50 flex justify-center px-4">
       <nav className="w-full md:w-auto px-4 md:px-6 py-3 flex items-center justify-between md:justify-start md:gap-8 bg-(--bg-card) backdrop-blur-md border-b md:border border-(--border-subtle) md:rounded-full">
-        <a href="#" className="font-display font-bold text-sm tracking-widest text-(--text-primary) uppercase">
+        <a
+          href="#top"
+          onClick={(e) => scrollToSection(e, "#")}
+          className="font-display font-bold text-sm tracking-widest text-(--text-primary) uppercase"
+        >
           Marcus
         </a>
         <div className="hidden md:flex items-center gap-8">
@@ -32,6 +46,7 @@ export function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
+                  onClick={(e) => scrollToSection(e, link.href)}
                   className="text-sm font-body text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-200"
                   onMouseEnter={() => setHovering(true)}
                   onMouseLeave={() => setHovering(false)}
@@ -55,6 +70,7 @@ export function Navbar() {
         </button>
         <a
           href="#contact"
+          onClick={(e) => scrollToSection(e, "#contact")}
           className="text-xs font-display font-semibold uppercase tracking-widest px-4 py-2 rounded-full bg-(--accent-cyan) text-black hover:shadow-(--glow-cyan) transition-all duration-300"
           onMouseEnter={() => setHovering(true)}
           onMouseLeave={() => setHovering(false)}
@@ -85,7 +101,7 @@ export function Navbar() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    onClick={handleNavLinkClick}
+                    onClick={(e) => scrollToSection(e, link.href)}
                     className="
                       block px-6 py-4
                       text-base font-body text-(--text-secondary)
