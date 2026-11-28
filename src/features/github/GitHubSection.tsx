@@ -16,7 +16,7 @@ type GitHubRepo = {
 };
 
 export function GitHubSection() {
-  const [latestRepo, setLatestRepo] = useState<GitHubRepo | null>(null);
+  const [recentRepos, setRecentRepos] = useState<GitHubRepo[]>([]);
   const [languages, setLanguages] = useState<{ name: string; count: number }[]>(
     [],
   );
@@ -37,8 +37,8 @@ export function GitHubSection() {
         if (!res.ok) throw new Error("Falha na API");
         const data = await res.json();
 
-        if (data.repos.length > 0) {
-          setLatestRepo(data.repos[0]);
+        if (Array.isArray(data.repos)) {
+          setRecentRepos(data.repos.slice(0, 2));
         }
 
         setLanguages(data.languages.slice(0, 4));
@@ -119,34 +119,41 @@ export function GitHubSection() {
                   />
                 </div>
               </div>
-              {/* Linha Inferior: Último Commit (Ocupando largura total) */}
+              {/* Linha Inferior: Últimos Commits (2 no desktop, 1 no mobile) */}
               <div className="bg-white/2 border border-white/5 rounded-2xl p-6 sm:p-8 flex flex-col min-h-[280px] sm:min-h-[320px] justify-between">
                 <h3 className="font-display text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 text-center">
-                  Último Commit
+                  Últimos Commits
                 </h3>
-                {latestRepo ? (
-                  <a
-                    href={latestRepo.html_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    onMouseEnter={() => setHovering(true)}
-                    onMouseLeave={() => setHovering(false)}
-                    className="group max-w-3xl mx-auto w-full flex-1 p-6 sm:p-8 rounded-xl border border-(--border-subtle) bg-(--bg-card) hover:bg-(--bg-card) hover:border-(--accent-cyan)/50 transition-all flex flex-col justify-between"
-                  >
-                    <h4 className="text-(--text-primary) font-bold text-xl mb-3 group-hover:text-(--accent-cyan) transition-colors">
-                      {latestRepo.name}
-                    </h4>
-                    <p className="text-sm text-zinc-500 line-clamp-3 mb-6 flex-1">
-                      {latestRepo.description ||
-                        "Desenvolvimento ativo. Acesse para ver o código fonte."}
-                    </p>
-                    <div className="flex items-center justify-between text-xs font-mono text-zinc-400 pt-4 border-t border-white/5">
-                      <span className="text-(--accent-cyan)">
-                        {latestRepo.language || "Code"}
-                      </span>
-                      <span>⭐ {latestRepo.stargazers_count}</span>
-                    </div>
-                  </a>
+                {recentRepos.length > 0 ? (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+                    {recentRepos.map((repo, index) => (
+                      <a
+                        key={repo.id}
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        onMouseEnter={() => setHovering(true)}
+                        onMouseLeave={() => setHovering(false)}
+                        className={`group w-full p-6 sm:p-8 rounded-xl border border-(--border-subtle) bg-(--bg-card) hover:bg-(--bg-card) hover:border-(--accent-cyan)/50 transition-all flex-col justify-between ${
+                          index > 0 ? "hidden md:flex" : "flex"
+                        }`}
+                      >
+                        <h4 className="text-(--text-primary) font-bold text-xl mb-3 group-hover:text-(--accent-cyan) transition-colors">
+                          {repo.name}
+                        </h4>
+                        <p className="text-sm text-zinc-500 line-clamp-3 mb-6 flex-1">
+                          {repo.description ||
+                            "Desenvolvimento ativo. Acesse para ver o código fonte."}
+                        </p>
+                        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 pt-4 border-t border-white/5">
+                          <span className="text-(--accent-cyan)">
+                            {repo.language || "Code"}
+                          </span>
+                          <span>⭐ {repo.stargazers_count}</span>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
                 ) : (
                   <div className="flex-1 flex items-center justify-center text-zinc-500 text-sm">
                     Nenhum repositório público recente.
