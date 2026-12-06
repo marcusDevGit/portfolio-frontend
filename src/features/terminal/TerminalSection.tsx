@@ -42,20 +42,26 @@ export function TerminalSection() {
 
       const db = data.services?.database;
       const redis = data.services?.redis;
-      const dbLine = db
-        ? `${db.status.toUpperCase()}${db.latencyMs !== null ? ` (${db.latencyMs}ms)` : ""}`
-        : "UNKNOWN";
-      const redisLine = redis
-        ? `${redis.status.toUpperCase()}${redis.latencyMs !== null ? ` (${redis.latencyMs}ms)` : ""}`
-        : "UNKNOWN";
-
-      const output = [
+      const lines = [
         `Status Geral:   ${String(data.status || "ok").toUpperCase()}`,
         `API (Backend):  OK (${apiLatency}ms)`,
-        `PostgreSQL:     ${dbLine}`,
-        `Upstash Redis:  ${redisLine}`,
-        `Ambiente:       ${data.environment || "production"}`,
-      ].join("\n");
+      ];
+
+      if (db) {
+        lines.push(
+          `PostgreSQL:     ${db.status.toUpperCase()}${db.latencyMs !== null ? ` (${db.latencyMs}ms)` : ""}`,
+        );
+      }
+      if (redis) {
+        lines.push(
+          `Upstash Redis:  ${redis.status.toUpperCase()}${redis.latencyMs !== null ? ` (${redis.latencyMs}ms)` : ""}`,
+        );
+      }
+      if (data.environment) {
+        lines.push(`Ambiente:       ${data.environment}`);
+      }
+
+      const output = lines.join("\n");
 
       const currentHistory = useTerminalStore.getState().history;
       setHistory([
