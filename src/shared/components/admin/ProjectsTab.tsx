@@ -47,10 +47,10 @@ export function ProjectsTab() {
       );
       if (!res.ok) throw new Error("Erro ao deletar projeto.");
       if (target) {
-        void removeStorageFilesByUrls([
-          target.imageUrl,
-          ...(target.screenshots ?? []),
-        ]);
+        void removeStorageFilesByUrls(
+          [target.imageUrl, ...(target.screenshots ?? [])],
+          token,
+        );
       }
       toast.success("Projeto excluído com sucesso!");
       setProjects((prev) => prev.filter((p) => p.id !== id));

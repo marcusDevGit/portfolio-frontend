@@ -15,7 +15,10 @@ import {
 import { toast } from "sonner";
 import { useAuthStore } from "../../stores/useAuthStore";
 import { useProfileStore } from "../../stores/useProfileStore";
-import { supabase, removeStorageFilesByUrls } from "../../utils/supabase";
+import {
+  uploadFileViaSignedUrl,
+  removeStorageFilesByUrls,
+} from "../../utils/supabase";
 import { optimizeImageBeforeUpload } from "../../utils/optimizeImage";
 
 interface StatsData {
@@ -213,40 +216,17 @@ export function ProfileTab() {
     }
   }
 
-  // Envia um arquivo para o bucket público do Supabase Storage
+  // Envia um arquivo para o bucket público do Supabase Storage via Signed URL autenticada
   async function uploadFile(
     file: File,
     folder: "avatars" | "documents",
   ): Promise<string> {
-    if (!supabase) {
-      throw new Error(
-        "Supabase Storage não configurado no .env (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY).",
-      );
-    }
-
     const fileToUpload =
       folder === "avatars"
         ? await optimizeImageBeforeUpload(file, 800)
         : file;
-    const fileExt = fileToUpload.name.split(".").pop();
-    const path = `${folder}/${Date.now()}-${Math.round(Math.random() * 1e9)}.${fileExt}`;
 
-    const { error } = await supabase.storage
-      .from("portfolio")
-      .upload(path, fileToUpload, {
-        cacheControl: "3600",
-        upsert: true,
-      });
-
-    if (error) {
-      throw new Error(`Erro no Supabase Storage: ${error.message}`);
-    }
-
-    const { data: publicUrlData } = supabase.storage
-      .from("portfolio")
-      .getPublicUrl(path);
-
-    return publicUrlData.publicUrl;
+    return uploadFileViaSignedUrl(fileToUpload, folder, token);
   }
 
   // Grava tudo no backend
@@ -301,7 +281,7 @@ export function ProfileTab() {
         obsoleteUrls.push(initialCvUrlRef.current);
       }
       if (obsoleteUrls.length > 0) {
-        void removeStorageFilesByUrls(obsoleteUrls);
+        void removeStorageFilesByUrls(obsoleteUrls, token);
       }
 
       toast.success("Configurações do perfil salvas com sucesso!");

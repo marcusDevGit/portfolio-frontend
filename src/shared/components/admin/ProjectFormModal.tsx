@@ -3,7 +3,10 @@ import React, { useState, useEffect, useRef } from "react";
 import { useAuthStore } from "../../stores/useAuthStore";
 import { X, Info, Globe, FolderGit2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase, removeStorageFilesByUrls } from "../../utils/supabase";
+import {
+  uploadFileViaSignedUrl,
+  removeStorageFilesByUrls,
+} from "../../utils/supabase";
 import { optimizeImageBeforeUpload } from "../../utils/optimizeImage";
 import type { Project } from "../../../features/projects/ProjectsSection";
 
@@ -156,52 +159,23 @@ export function ProjectFormModal({
       let finalImageUrl = imageUrl;
 
       if (imageFile) {
-        if (!supabase) {
-          throw new Error(
-            "Supabase Storage não configurado no .env (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY).",
-          );
-        }
         const optimizedBanner = await optimizeImageBeforeUpload(imageFile, 1400);
-        const fileExt = optimizedBanner.name.split(".").pop();
-        const fileName = `project/${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
-
-        const { error } = await supabase.storage
-          .from("portfolio")
-          .upload(fileName, optimizedBanner);
-
-        if (error) throw new Error("Erro ao fazer upload da imagem do projeto");
-
-        const { data: publicUrlData } = supabase.storage
-          .from("portfolio")
-          .getPublicUrl(fileName);
-
-        finalImageUrl = publicUrlData.publicUrl;
+        finalImageUrl = await uploadFileViaSignedUrl(
+          optimizedBanner,
+          "project",
+          token,
+        );
       }
 
       const uploadedScreenshots: string[] = [];
       for (const item of pendingScreenshots) {
-        if (!supabase) {
-          throw new Error(
-            "Supabase Storage não configurado no .env (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY).",
-          );
-        }
         const optimizedShot = await optimizeImageBeforeUpload(item.file, 1400);
-        const fileExt = optimizedShot.name.split(".").pop();
-        const fileName = `project/screenshots/${Date.now()}-${Math.random().toString(36).substring(2)}.${fileExt}`;
-
-        const { error } = await supabase.storage
-          .from("portfolio")
-          .upload(fileName, optimizedShot);
-
-        if (error) {
-          throw new Error("Erro ao fazer upload de uma screenshot do projeto");
-        }
-
-        const { data: publicUrlData } = supabase.storage
-          .from("portfolio")
-          .getPublicUrl(fileName);
-
-        uploadedScreenshots.push(publicUrlData.publicUrl);
+        const shotUrl = await uploadFileViaSignedUrl(
+          optimizedShot,
+          "project/screenshots",
+          token,
+        );
+        uploadedScreenshots.push(shotUrl);
       }
 
       const payload = {
@@ -255,7 +229,7 @@ export function ProjectFormModal({
           }
         });
         if (obsoleteUrls.length > 0) {
-          void removeStorageFilesByUrls(obsoleteUrls);
+          void removeStorageFilesByUrls(obsoleteUrls, token);
         }
       }
 
