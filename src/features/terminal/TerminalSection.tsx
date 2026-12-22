@@ -121,7 +121,7 @@ export function TerminalSection() {
     const proj = PROJECTS[projectIndex];
     const urlToOpen = proj.demo || proj.github;
     if (urlToOpen) {
-      window.open(urlToOpen, "_blank");
+      window.open(urlToOpen, "_blank", "noopener,noreferrer");
       return `Abrindo o projeto "${proj.title}" em uma nova aba...`;
     }
     return `O projeto "${proj.title}" não possui link cadastrado.`;

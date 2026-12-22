@@ -25,7 +25,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; img-src 'self' data: blob: https://awnxeyvdzvyopinktijk.supabase.co https://ghchart.rshah.org https://github-readme-streak-stats.herokuapp.com https://avatars.githubusercontent.com; connect-src 'self' https://api.phelyp.dev https://awnxeyvdzvyopinktijk.supabase.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com data:; img-src 'self' data: blob: https://awnxeyvdzvyopinktijk.supabase.co https://ghchart.rshah.org https://github-readme-streak-stats.herokuapp.com https://avatars.githubusercontent.com; connect-src 'self' https://api.phelyp.dev https://awnxeyvdzvyopinktijk.supabase.co; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
         }
       ]
     }
