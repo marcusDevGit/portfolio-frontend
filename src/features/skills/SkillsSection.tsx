@@ -31,7 +31,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     skills: [
       { name: "TypeScript", icon: "devicon-typescript-plain", colored: true },
       { name: "Node.js", icon: "devicon-nodejs-plain", colored: true },
-      { name: "Express", icon: "devicon-express-original", colored: true },
+      { name: "Express", icon: "devicon-express-original", colored: false },
       { name: "PostgreSQL", icon: "devicon-postgresql-plain", colored: true },
       { name: "Prisma", icon: "devicon-prisma-original", colored: false },
     ],
@@ -41,7 +41,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     description: "Fluxo de trabalho profissional",
     skills: [
       { name: "Git", icon: "devicon-git-plain", colored: true },
-      { name: "GitHub", icon: "devicon-github-original", colored: true },
+      { name: "GitHub", icon: "devicon-github-original", colored: false },
       { name: "Docker", icon: "devicon-docker-plain", colored: true },
     ],
   },

@@ -81,7 +81,12 @@ export function GitHubSection() {
                 height={104}
                 loading="lazy"
                 decoding="async"
-                className="w-full max-w-full rounded opacity-90"
+                className={`w-full max-w-full rounded ${theme === "dark" ? "opacity-85" : "opacity-90"}`}
+                style={
+                  theme === "dark"
+                    ? { filter: "invert(0.88) hue-rotate(180deg)" }
+                    : undefined
+                }
                 onError={() => setImgError(true)}
               />
             ) : (

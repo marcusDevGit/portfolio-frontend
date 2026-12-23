@@ -78,7 +78,12 @@ export function ContactSection() {
             {whatsapp && (
               <div className="mt-6">
                 <a
-                  href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
+                  href={`https://wa.me/${(() => {
+                    const digits = whatsapp.replace(/\D/g, "");
+                    return digits.length === 10 || digits.length === 11
+                      ? `55${digits}`
+                      : digits;
+                  })()}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded border border-(--border-subtle) bg-(--bg-surface) hover:border-(--border-bright) font-mono text-xs text-(--accent-primary) transition-colors duration-120"
