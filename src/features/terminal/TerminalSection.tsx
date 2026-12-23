@@ -20,10 +20,16 @@ export function TerminalSection() {
   }, [history]);
 
   useEffect(() => {
-    if (isOpen) {
-      setTimeout(() => inputRef.current?.focus(), 100);
-    }
-  }, [isOpen]);
+    if (!isOpen) return;
+    setTimeout(() => inputRef.current?.focus(), 100);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        close();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, close]);
 
   const focusInput = () => {
     inputRef.current?.focus();
@@ -260,68 +266,57 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
     <AnimatePresence>
       {isOpen && (
         <div className="fixed inset-0 z-100 flex items-center justify-center p-4">
-          {/* Backdrop escuro com blur */}
+          {/* Backdrop */}
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="absolute inset-0 bg-black/40 backdrop-blur-md"
+            className="absolute inset-0 bg-(--scrim)/70 backdrop-blur-sm cursor-pointer"
           />
           {/* Janela do Terminal */}
           <m.div
             role="dialog"
             aria-modal="true"
             aria-label="Terminal Interativo"
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            initial={{ opacity: 0, scale: 0.98, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            transition={{ duration: 0.25, ease: "easeOut" }}
+            exit={{ opacity: 0, scale: 0.98, y: 12 }}
+            transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             onClick={focusInput}
-            className="
-              relative w-full max-w-3xl h-120
-              flex flex-col rounded-xl overflow-hidden
-              bg-black/90 border border-(--border-bright)
-              shadow-[0_0_50px_rgba(0,209,255,0.15)]
-              text-[#00D1FF] font-mono text-sm
-            "
+            className="relative w-full max-w-3xl h-120 flex flex-col rounded-md overflow-hidden bg-[#141614] border border-[#4f524c] shadow-2xl text-[#a9cf6a] font-mono text-[13px]"
           >
             {/* Barra superior de Cabeçalho */}
-            <div className="flex items-center justify-between px-4 py-3 bg-neutral-900/80 border-b border-(--border-subtle) select-none">
+            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1b1e1b] border-b border-[#2f322e] select-none">
               <div className="flex items-center gap-2">
-                <TerminalIcon size={16} className="text-neutral-400" />
-                <span className="text-xs text-neutral-400 font-semibold font-display">
-                  visitor@marcus-site: ~
+                <TerminalIcon size={14} className="text-[#a9cf6a]" />
+                <span className="text-xs text-[#bbbeb3] font-medium">
+                  visitor@phelyp.dev: ~
                 </span>
               </div>
               <button
+                type="button"
                 aria-label="Fechar Terminal"
                 onClick={(e) => {
                   e.stopPropagation();
                   close();
                 }}
-                className="
-                  p-1 rounded-md text-neutral-400 hover:text-white
-                  hover:bg-neutral-800 transition-colors cursor-pointer
-                "
+                className="p-1 rounded text-[#8b9184] hover:text-[#efeee8] hover:bg-[#222622] transition-colors cursor-pointer"
               >
-                <X size={16} />
+                <X size={15} />
               </button>
             </div>
             {/* Corpo do Terminal (Logs) */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3 scrollbar-thin scrollbar-thumb-neutral-800 scrollbar-track-transparent">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {history.map((line, idx) => (
                 <div key={idx} className="whitespace-pre-wrap leading-relaxed">
                   {line.type === "input" ? (
-                    <p className="text-neutral-400">
-                      <span className="text-(--accent-soft)">
-                        visitor@marcus-site
-                      </span>
-                      :<span className="text-(--accent-cyan)">~</span>${" "}
-                      {line.text}
+                    <p className="text-[#bbbeb3]">
+                      <span className="text-[#a9cf6a]">visitor@phelyp</span>:
+                      <span className="text-[#8b9184]">~</span>$ {line.text}
                     </p>
                   ) : (
-                    <pre className="font-mono text-[#00D1FF] whitespace-pre-wrap">
+                    <pre className="font-mono text-[#efeee8] whitespace-pre-wrap">
                       {line.text}
                     </pre>
                   )}
@@ -332,17 +327,20 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
             {/* Linha de Prompt Ativo */}
             <form
               onSubmit={handleCommandSubmit}
-              className="flex items-center gap-2 p-4 bg-neutral-950 border-t border-(--border-subtle)"
+              className="flex items-center gap-2 px-4 py-3 bg-[#1b1e1b] border-t border-[#2f322e]"
             >
-              <span className="text-neutral-400 select-none">
-                visitor@marcus-site:~$
+              <span className="text-[#a9cf6a] select-none shrink-0">
+                visitor@phelyp:~$
               </span>
               <input
                 ref={inputRef}
+                id="terminal-command"
+                name="command"
                 type="text"
+                aria-label="Comando do terminal"
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
-                className="flex-1 bg-transparent border-none text-[#00D1FF] focus:outline-hidden font-mono"
+                className="flex-1 bg-transparent border-none text-[#efeee8] focus:outline-hidden font-mono"
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { m, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import type { Project } from "./ProjectsSection";
 import { useCursorStore } from "../../shared/stores/useCursorStore";
 import { ExpandableText } from "./ExpandableText";
@@ -53,28 +53,31 @@ export function ProjectCaseStudyModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
+            className="absolute inset-0 bg-(--scrim)/70 backdrop-blur-sm cursor-pointer"
           />
           <m.div
             role="dialog"
             aria-modal="true"
             aria-label={project.title}
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            initial={{ opacity: 0, y: 12, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl bg-[rgba(11,16,32,0.95)] border border-(--border-subtle) rounded-2xl shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
+            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
+            className="relative w-full max-w-3xl bg-(--bg-surface) border border-(--border-bright) rounded-md shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
           >
-            <div className="flex items-start justify-between p-6 border-b border-(--border-subtle)">
+            <div className="flex items-start justify-between gap-4 p-6 border-b border-(--border-subtle)">
               <div>
-                <h2 className="text-2xl font-bold text-(--text-primary) mb-2 font-display">
+                <span className="font-mono text-[11px] uppercase tracking-widest text-(--accent-primary) mb-1.5 block">
+                  Estudo de Caso
+                </span>
+                <h2 className="text-xl sm:text-2xl font-semibold tracking-[-0.03em] text-(--text-primary) mb-3 font-display">
                   {project.title}
                 </h2>
-                <div className="flex  flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1.5">
                   {project.techStack.map((tech) => (
                     <span
                       key={tech}
-                      className=" text-[10px] font-mono text-(--accent-cyan) bg-(--accent-cyan)/10 px-2 py-1 rounded border border-(--accent-cyan)/20"
+                      className="text-[11px] font-mono text-(--text-secondary) bg-(--bg-surface-elevated) px-2 py-0.5 rounded-xs border border-(--border-subtle)"
                     >
                       {tech}
                     </span>
@@ -82,39 +85,30 @@ export function ProjectCaseStudyModal({
                 </div>
               </div>
               <button
+                type="button"
                 onClick={onClose}
                 onMouseEnter={() => setHovering(true)}
                 onMouseLeave={() => setHovering(false)}
-                className="p-2 text-zinc-400 hover:text-(--text-primary) hover:bg-white/10 rounded-b-full transition-colors"
-                aria-label="Fechar Modal"
+                className="inline-flex items-center justify-center w-9 h-9 rounded border border-(--border-subtle) bg-(--bg-surface-elevated) text-(--text-secondary) hover:text-(--text-primary) hover:border-(--border-bright) transition-colors cursor-pointer shrink-0"
+                aria-label="Fechar modal"
               >
-                <svg
-                  className="w-5 h-5 text-zinc-400 group-hover:text-(--text-primary) transition-colors"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <X size={16} aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto font-body text-zinc-300 space-y-8 scroll-smooth custom-scrollbar">
+            <div className="p-6 overflow-y-auto text-(--text-secondary) space-y-7 scroll-smooth">
               {project.screenshots && project.screenshots.length > 0 && (
                 <section aria-label="Galeria de telas">
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-3">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-3">
                     Galeria de Telas ({activeIndex + 1}/
                     {project.screenshots.length})
                   </h3>
-                  <div className="relative rounded-xl overflow-hidden border border-(--border-subtle) bg-black/50">
+                  <div className="relative rounded overflow-hidden border border-(--border-subtle) bg-(--bg-base)">
                     <img
                       src={project.screenshots[activeIndex]}
                       alt={`${project.title} - Tela ${activeIndex + 1}`}
+                      width={960}
+                      height={540}
                       loading="lazy"
                       decoding="async"
                       className="w-full max-h-80 object-contain mx-auto"
@@ -131,9 +125,9 @@ export function ProjectCaseStudyModal({
                             )
                           }
                           aria-label="Tela anterior"
-                          className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 text-white hover:bg-black/90 transition-colors cursor-pointer"
+                          className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded border border-(--border-subtle) bg-(--bg-surface)/90 text-(--text-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
                         >
-                          <ChevronLeft size={18} />
+                          <ChevronLeft size={16} />
                         </button>
                         <button
                           type="button"
@@ -145,9 +139,9 @@ export function ProjectCaseStudyModal({
                             )
                           }
                           aria-label="Próxima tela"
-                          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/70 text-white hover:bg-black/90 transition-colors cursor-pointer"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded border border-(--border-subtle) bg-(--bg-surface)/90 text-(--text-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
                         >
-                          <ChevronRight size={18} />
+                          <ChevronRight size={16} />
                         </button>
                       </>
                     )}
@@ -160,15 +154,17 @@ export function ProjectCaseStudyModal({
                           type="button"
                           onClick={() => setActiveIndex(index)}
                           aria-label={`Ver tela ${index + 1}`}
-                          className={`shrink-0 w-16 h-12 rounded-lg overflow-hidden border transition-all cursor-pointer ${
+                          className={`shrink-0 w-16 h-12 rounded overflow-hidden border transition-colors cursor-pointer ${
                             index === activeIndex
-                              ? "border-(--accent-cyan) ring-1 ring-(--accent-cyan)"
+                              ? "border-(--accent-primary)"
                               : "border-(--border-subtle) opacity-60 hover:opacity-100"
                           }`}
                         >
                           <img
                             src={url}
                             alt={`Miniatura ${index + 1}`}
+                            width={64}
+                            height={48}
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover"
@@ -181,7 +177,7 @@ export function ProjectCaseStudyModal({
               )}
               {project.problem && (
                 <section>
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-2">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-2">
                     O Problema
                   </h3>
                   <ExpandableText text={project.problem} />
@@ -189,7 +185,7 @@ export function ProjectCaseStudyModal({
               )}
               {project.solution && (
                 <section>
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-2">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-2">
                     A Solução
                   </h3>
                   <ExpandableText text={project.solution} />
@@ -197,7 +193,7 @@ export function ProjectCaseStudyModal({
               )}
               {project.technicalDecisions && (
                 <section>
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-2">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-2">
                     Arquitetura & Decisões Técnicas
                   </h3>
                   <ExpandableText text={project.technicalDecisions} />
@@ -205,7 +201,7 @@ export function ProjectCaseStudyModal({
               )}
               {project.challenges && (
                 <section>
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-2">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-2">
                     Desafios Superados
                   </h3>
                   <ExpandableText text={project.challenges} />
@@ -213,7 +209,7 @@ export function ProjectCaseStudyModal({
               )}
               {project.impact && (
                 <section>
-                  <h3 className="text-xs font-bold tracking-widest text-zinc-500 uppercase mb-2">
+                  <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-2">
                     Impacto Final
                   </h3>
                   <ExpandableText text={project.impact} />
@@ -221,29 +217,29 @@ export function ProjectCaseStudyModal({
               )}
             </div>
             {/* Footer Fixo */}
-            <div className="p-6 border-t border-(--border-subtle) flex flex-col sm:flex-row gap-4 bg-(--bg-card)">
+            <div className="p-5 border-t border-(--border-subtle) flex flex-col sm:flex-row gap-3 bg-(--bg-surface-elevated)">
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onMouseEnter={() => setHovering(true)}
                   onMouseLeave={() => setHovering(false)}
-                  className="flex-1 bg-(--accent-cyan) text-[#050816] border border-(--accent-cyan) text-center font-bold py-3 rounded-lg hover:bg-(--accent-cyan) hover:text-black transition-all"
+                  className="flex-1 bg-(--accent-primary) text-(--on-primary) text-center font-medium text-sm py-2.5 rounded hover:opacity-90 transition-opacity"
                 >
-                  Ver Aplicação Ao Vivo
+                  Ver aplicação ao vivo
                 </a>
               )}
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   onMouseEnter={() => setHovering(true)}
                   onMouseLeave={() => setHovering(false)}
-                  className="flex-1 bg-(--text-primary) text-(--bg-base) text-center font-bold py-3 rounded-lg hover:opacity-80 border border-(--border-subtle) transition-all"
+                  className="flex-1 bg-(--bg-surface) text-(--text-primary) text-center font-medium text-sm py-2.5 rounded border border-(--border-bright) hover:bg-(--bg-base) transition-colors"
                 >
-                  Acessar Código-Fonte
+                  Acessar código-fonte
                 </a>
               )}
             </div>
