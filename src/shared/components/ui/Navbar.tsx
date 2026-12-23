@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useCursorStore } from "../../stores/useCursorStore";
 import { useThemeStore } from "../../stores/useThemeStore";
 import { useCommandStore } from "../../stores/useCommandStore";
@@ -6,18 +6,31 @@ import { Sun, Moon, Menu, X, Search } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 
 const NAV_LINKS = [
-  { label: "Sobre", href: "#about" },
-  { label: "Projetos", href: "#projects" },
-  { label: "Stack", href: "#skills" },
-  { label: "GitHub", href: "#github" },
-  { label: "Contato", href: "#contact" },
+  { label: "Sobre", href: "#about", index: "01" },
+  { label: "Projetos", href: "#projects", index: "02" },
+  { label: "Stack", href: "#skills", index: "03" },
+  { label: "GitHub", href: "#github", index: "04" },
+  { label: "Contato", href: "#contact", index: "05" },
 ];
 
 export function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const setHovering = useCursorStore((state) => state.setHovering);
   const { theme, toggleTheme } = useThemeStore();
   const openCommandPalette = useCommandStore((state) => state.open);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setIsMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
 
   function scrollToSection(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
     e.preventDefault();
@@ -36,7 +49,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 bg-(--bg-base)/95 backdrop-blur-md border-b border-(--border-subtle)">
       <nav
         aria-label="Navegação principal"
-        className="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between gap-6"
+        className="max-w-[1200px] mx-auto px-5 md:px-6 h-14 md:h-16 flex items-center justify-between gap-4 md:gap-6"
       >
         <a
           href="#top"
@@ -65,6 +78,17 @@ export function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          {/* Botão compacto (ícone) para Command Palette no mobile */}
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            className="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-(--border-subtle) bg-(--bg-surface) text-(--text-secondary) hover:text-(--text-primary) hover:border-(--border-bright) transition-colors duration-120 ease-out cursor-pointer"
+            aria-label="Abrir paleta de comandos"
+          >
+            <Search size={16} aria-hidden="true" />
+          </button>
+
+          {/* Botão expandido para Command Palette em telas >= sm */}
           <button
             type="button"
             onClick={openCommandPalette}
@@ -96,11 +120,17 @@ export function Navbar() {
           </button>
 
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setIsMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-(--border-subtle) bg-(--bg-surface) text-(--text-secondary) hover:text-(--text-primary) hover:border-(--border-bright) transition-colors duration-120 ease-out cursor-pointer"
+            className={`md:hidden inline-flex items-center justify-center w-9 h-9 rounded border transition-colors duration-120 ease-out cursor-pointer ${
+              isMenuOpen
+                ? "border-(--border-bright) bg-(--bg-surface-elevated) text-(--text-primary)"
+                : "border-(--border-subtle) bg-(--bg-surface) text-(--text-secondary) hover:text-(--text-primary) hover:border-(--border-bright)"
+            }`}
             aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
             aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu-panel"
           >
             {isMenuOpen ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -109,41 +139,30 @@ export function Navbar() {
 
       <AnimatePresence>
         {isMenuOpen && (
-          <m.div
+          <m.nav
+            id="mobile-menu-panel"
+            aria-label="Menu móvel"
             key="mobile-menu"
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="md:hidden bg-(--bg-surface) border-b border-(--border-subtle)"
+            className="md:hidden px-5 py-2 border-t border-(--border-subtle) bg-(--bg-surface) flex flex-col divide-y divide-(--border-subtle)"
           >
-            <ul className="flex flex-col list-none px-6 py-2">
-              {NAV_LINKS.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={(e) => scrollToSection(e, link.href)}
-                    className="block py-3.5 text-[15px] font-medium text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-120 border-b border-(--border-dark) last:border-0"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-              <li className="py-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    openCommandPalette();
-                  }}
-                  className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded border border-(--border-subtle) bg-(--bg-surface-elevated) text-(--text-secondary) text-sm font-medium cursor-pointer"
-                >
-                  <Search size={14} aria-hidden="true" />
-                  Abrir comandos
-                </button>
-              </li>
-            </ul>
-          </m.div>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
+                className="py-3 flex items-center justify-between text-sm font-medium text-(--text-primary) hover:text-(--accent-primary) transition-colors duration-120"
+              >
+                <span>{link.label}</span>
+                <span className="font-mono text-xs text-(--accent-primary)">
+                  {link.index}
+                </span>
+              </a>
+            ))}
+          </m.nav>
         )}
       </AnimatePresence>
     </header>

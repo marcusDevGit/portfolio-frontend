@@ -22,11 +22,11 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative z-10 max-w-[1200px] mx-auto px-6 py-12 md:py-20 border-b border-(--border-subtle)"
+      className="relative z-10 max-w-[1200px] mx-auto px-5 md:px-6 py-8 md:py-20 border-b border-(--border-subtle)"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
         {/* Coluna Esquerda (7 cols) — Identidade Editorial */}
-        <div className="lg:col-span-7 flex flex-col items-start gap-6">
+        <div className="lg:col-span-7 flex flex-col items-start gap-5 md:gap-6">
           <m.div {...fadeUp(0)} className="inline-flex items-center gap-2">
             <span
               className="w-2 h-2 rounded-full bg-(--accent-primary)"
@@ -58,7 +58,7 @@ export function HeroSection() {
 
           <m.div
             {...fadeUp(0.18)}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="flex items-center gap-3 w-full sm:w-auto sm:gap-4 pt-2"
           >
             <a
               href="#projects"
@@ -70,10 +70,10 @@ export function HeroSection() {
               }}
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-(--accent-primary) text-(--on-primary) font-medium text-sm transition-opacity duration-120 ease-out hover:opacity-90"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-(--accent-primary) text-(--on-primary) font-medium text-sm transition-opacity duration-120 ease-out hover:opacity-90"
             >
               <span>Explorar projetos</span>
-              <ArrowDown size={16} aria-hidden="true" />
+              <ArrowDown size={16} aria-hidden="true" className="hidden sm:inline" />
             </a>
 
             <a
@@ -86,10 +86,11 @@ export function HeroSection() {
               }}
               onMouseEnter={() => setHovering(true)}
               onMouseLeave={() => setHovering(false)}
-              className="inline-flex items-center gap-1.5 px-2 py-2 font-medium text-sm text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-120 ease-out"
+              className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-2 py-2.5 sm:py-2 rounded sm:rounded-none border border-(--border-bright) sm:border-0 font-medium text-sm text-(--text-primary) sm:text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-120 ease-out"
             >
-              <span>Entrar em contato</span>
-              <ArrowRight size={15} aria-hidden="true" />
+              <span className="sm:hidden">Contato</span>
+              <span className="hidden sm:inline">Entrar em contato</span>
+              <ArrowRight size={15} aria-hidden="true" className="hidden sm:inline" />
             </a>
           </m.div>
 
