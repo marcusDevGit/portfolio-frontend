@@ -82,20 +82,22 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 py-16 md:py-24 px-4 sm:px-6"
+      className="relative z-10 max-w-[1200px] mx-auto px-6 py-16 md:py-20 border-b border-(--border-subtle)"
     >
       <ScrollReveal>
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-xs font-display uppercase tracking-widest text-(--accent-cyan) mb-4 block">
-              Portfólio
-            </span>
-            <h2 className="font-display font-bold text-3xl md:text-5xl text-(--text-primary) mb-4">
-              Projetos em destaque
-            </h2>
-            <p className="font-body text-(--text-secondary) max-w-xl mx-auto">
+        <div>
+          <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-(--accent-primary) mb-3 block">
+                Portfólio
+              </span>
+              <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.04em] text-(--text-primary)">
+                Projetos em destaque
+              </h2>
+            </div>
+            <p className="text-[15px] text-(--text-secondary) max-w-md">
               Seleção dos projetos que melhor representam minha evolução como
-              desenvolvedor
+              desenvolvedor.
             </p>
           </div>
 
@@ -104,53 +106,55 @@ export function ProjectsSection() {
               {Array.from({ length: 3 }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-(--bg-card) border border-(--border-subtle) rounded-2xl p-6 animate-pulse h-48"
+                  className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 animate-pulse h-48"
                 />
               ))}
             </div>
           )}
           {status === "error" && (
-            <p className="text-center text-(--text-muted) font-body text-sm">
+            <p className="text-center text-(--text-muted) text-sm py-8 border border-(--border-subtle) rounded-md bg-(--bg-surface)">
               Não foi possível carregar os projetos no momento.
             </p>
           )}
           {status === "success" && (
             <>
-              <div className="mb-8 md:mb-10 flex flex-col gap-4 items-center">
+              <div className="mb-8 md:mb-10 flex flex-col gap-4 items-start">
                 {/* Toggle compacto para mobile */}
                 <button
                   type="button"
                   onClick={() => setShowMobileFilters((prev) => !prev)}
                   aria-expanded={showMobileFilters}
-                  className="md:hidden inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-(--bg-card) border border-(--border-subtle) text-xs font-display uppercase tracking-widest text-(--text-secondary) hover:text-(--text-primary) hover:border-(--accent-cyan)/40 transition-colors cursor-pointer"
+                  className="md:hidden inline-flex items-center gap-2 px-4 py-2 rounded bg-(--bg-surface) border border-(--border-subtle) font-mono text-xs uppercase tracking-wider text-(--text-secondary) hover:text-(--text-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
                 >
-                  <SlidersHorizontal size={14} className="text-(--accent-cyan)" />
+                  <SlidersHorizontal
+                    size={14}
+                    className="text-(--accent-primary)"
+                  />
                   {showMobileFilters ? "Ocultar filtros" : "Filtrar projetos"}
                   {(selectedTech !== "Todos" || searchQuery.trim() !== "") && (
-                    <span className="h-2 w-2 rounded-full bg-(--accent-cyan)" />
+                    <span className="h-2 w-2 rounded-full bg-(--accent-primary)" />
                   )}
                 </button>
 
                 <div
-                  className={`w-full flex-col gap-4 items-center ${showMobileFilters ? "flex" : "hidden"} md:flex`}
+                  className={`w-full flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ${showMobileFilters ? "flex" : "hidden"} md:flex`}
                 >
                   {/* Campo de busca */}
-                  <div className="relative w-full max-w-md">
+                  <div className="relative w-full max-w-sm">
                     <Search
-                      size={16}
+                      size={15}
                       className="absolute left-3.5 top-1/2 -translate-y-1/2 text-(--text-muted) pointer-events-none"
                     />
                     <input
+                      id="project-search"
+                      name="search"
                       type="search"
+                      autoComplete="off"
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Buscar por projeto ou tecnologia..."
                       aria-label="Buscar projetos"
-                      className="
-                        w-full bg-(--bg-card) border border-(--border-subtle) rounded-xl
-                        pl-10 pr-9 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted)
-                        focus:outline-none focus:border-(--accent-cyan)/50 transition-colors
-                      "
+                      className="w-full bg-(--bg-surface) border border-(--border-subtle) rounded pl-10 pr-9 py-2 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--border-bright) transition-colors"
                     />
                     {searchQuery && (
                       <button
@@ -166,7 +170,7 @@ export function ProjectsSection() {
 
                   {/* Chips de tecnologia */}
                   <div
-                    className="flex flex-wrap items-center justify-center gap-2"
+                    className="flex flex-wrap items-center gap-2"
                     role="group"
                     aria-label="Filtrar projetos por tecnologia"
                   >
@@ -178,14 +182,11 @@ export function ProjectsSection() {
                           type="button"
                           onClick={() => setSelectedTech(tech)}
                           aria-pressed={isActive}
-                          className={`
-                            px-3.5 py-1.5 rounded-full text-xs font-display tracking-wide transition-all duration-200 cursor-pointer border
-                            ${
-                              isActive
-                                ? "bg-(--accent-cyan) text-neutral-950 border-(--accent-cyan) font-semibold shadow-[0_0_16px_rgba(0,209,255,0.25)]"
-                                : "bg-(--bg-card) text-(--text-secondary) border-(--border-subtle) hover:border-(--accent-cyan)/40 hover:text-(--text-primary)"
-                            }
-                          `}
+                          className={`px-3 py-1.5 rounded font-mono text-xs transition-colors duration-120 cursor-pointer border ${
+                            isActive
+                              ? "bg-(--accent-primary) text-(--on-primary) border-(--accent-primary) font-medium"
+                              : "bg-(--bg-surface) text-(--text-secondary) border-(--border-subtle) hover:border-(--border-bright) hover:text-(--text-primary)"
+                          }`}
                         >
                           {tech}
                         </button>
@@ -196,8 +197,8 @@ export function ProjectsSection() {
               </div>
 
               {filteredProjects.length === 0 ? (
-                <div className="text-center py-12 bg-(--bg-card) border border-(--border-subtle) rounded-2xl">
-                  <p className="text-sm text-(--text-secondary) font-body mb-3">
+                <div className="text-center py-12 bg-(--bg-surface) border border-(--border-subtle) rounded-md">
+                  <p className="text-sm text-(--text-secondary) mb-3">
                     Nenhum projeto encontrado para os filtros selecionados.
                   </p>
                   <button
@@ -206,7 +207,7 @@ export function ProjectsSection() {
                       setSelectedTech("Todos");
                       setSearchQuery("");
                     }}
-                    className="px-4 py-2 rounded-lg text-xs font-display uppercase tracking-widest border border-(--border-subtle) text-(--accent-cyan) hover:border-(--accent-cyan)/50 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded font-mono text-xs uppercase tracking-wider border border-(--border-subtle) text-(--accent-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
                   >
                     Limpar filtros
                   </button>
@@ -244,7 +245,7 @@ export function ProjectsSection() {
                           type="button"
                           onClick={() => setShowAllMobile((prev) => !prev)}
                           aria-expanded={showAllMobile}
-                          className="px-5 py-2.5 rounded-xl bg-(--bg-card) border border-(--border-subtle) text-xs font-display uppercase tracking-widest text-(--accent-cyan) hover:border-(--accent-cyan)/50 transition-colors cursor-pointer"
+                          className="px-5 py-2.5 rounded bg-(--bg-surface) border border-(--border-subtle) font-mono text-xs uppercase tracking-wider text-(--accent-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
                         >
                           {showAllMobile
                             ? "Mostrar menos ↑"
@@ -278,72 +279,65 @@ function ProjectCard({
   const [isStackVisible, setIsStackVisible] = useState(false);
   return (
     <article
-      className="
-        group relative flex flex-col
-        bg-(--bg-card) backdrop-blur-md
-        border border-(--border-subtle) rounded-2xl p-4 sm:p-6
-        hover:border-(--accent-cyan)/30
-        transition-all duration-300
-      "
+      className="group relative flex flex-col w-full bg-(--bg-surface) border border-(--border-subtle) rounded-md p-4 sm:p-5 hover:border-(--border-bright) transition-colors duration-120"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
     >
       {/* Banner do Projeto */}
       {project.imageUrl ? (
-        <div className="relative w-full aspect-video overflow-hidden rounded-xl mb-3 sm:mb-4 border border-(--border-subtle) bg-neutral-950">
+        <div className="relative w-full aspect-video overflow-hidden rounded mb-4 border border-(--border-subtle) bg-(--bg-surface-elevated)">
           <img
             src={project.imageUrl}
             alt={project.title}
+            width={640}
+            height={360}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
           />
-          <div className="absolute inset-0 bg-linear-to-t from-neutral-950/80 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
         </div>
       ) : (
-        <div className="relative w-full h-24 sm:h-auto sm:aspect-video overflow-hidden rounded-xl mb-3 sm:mb-4 border border-(--border-subtle) bg-neutral-900/10 flex items-center justify-center">
+        <div className="relative w-full h-24 sm:h-auto sm:aspect-video overflow-hidden rounded mb-4 border border-(--border-subtle) bg-(--bg-surface-elevated) flex items-center justify-center">
           <FolderGit2
             size={28}
-            className="text-neutral-700 group-hover:text-(--accent-cyan)/50 transition-colors duration-300"
+            className="text-(--text-muted) group-hover:text-(--accent-primary) transition-colors duration-120"
           />
         </div>
       )}
 
-      {project.featured && (
-        <div className="absolute inset-0 rounded-2xl bg-linear-to-br from-(--accent-cyan)/5 to-transparent pointer-events-none" />
-      )}
-
-      <h3 className="font-display font-semibold text-base sm:text-lg text-(--text-primary) mb-2 sm:mb-3 group-hover:text-(--accent-cyan) transition-colors duration-200">
+      <h3 className="font-display font-semibold text-base sm:text-lg tracking-[-0.02em] text-(--text-primary) mb-2 group-hover:text-(--accent-primary) transition-colors duration-120">
         {project.title}
       </h3>
-      <p className="font-body text-sm text-(--text-secondary) leading-relaxed mb-4 flex-1 line-clamp-3 md:line-clamp-none">
+      <p className="text-sm text-(--text-secondary) leading-relaxed mb-4 flex-1 line-clamp-3 md:line-clamp-none">
         {project.description}
       </p>
       <div
-        className={`flex flex-wrap gap-2 mb-3 ${isStackVisible ? "flex" : "hidden"} md:flex`}
+        className={`flex flex-wrap gap-1.5 mb-4 ${isStackVisible ? "flex" : "hidden"} md:flex`}
       >
         {project.techStack.map((tech) => (
           <span
             key={tech}
-            className="text-[10px] font-mono uppercase tracking-wider text-(--text-muted) px-2 py-1 rounded border border-(--border-subtle)"
+            className="text-[11px] font-mono text-(--text-muted) px-2 py-0.5 rounded-xs bg-(--bg-surface-elevated) border border-(--border-subtle)"
           >
             {tech}
           </span>
         ))}
       </div>
       <button
+        type="button"
         onClick={() => setIsStackVisible((prev) => !prev)}
-        className="md:hidden mb-4 text-[10px] font-display uppercase tracking-widest text-(--text-muted) hover:text-(--accent-cyan) transition-colors duration-200 text-left"
+        className="md:hidden mb-4 font-mono text-[11px] uppercase tracking-wider text-(--text-muted) hover:text-(--accent-primary) transition-colors duration-120 text-left cursor-pointer"
       >
         {isStackVisible ? "Ocultar stack ↑" : "Ver stack ↓"}
       </button>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-4 pt-3 border-t border-(--border-subtle)">
         {project.githubUrl && (
           <a
             href={project.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-display font-semibold uppercase tracking-widest text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-200"
+            className="font-mono text-xs text-(--text-secondary) hover:text-(--text-primary) transition-colors duration-120"
           >
             GitHub →
           </a>
@@ -353,16 +347,17 @@ function ProjectCard({
             href={project.demoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-display font-semibold uppercase tracking-widest text-(--accent-cyan) hover:text-(--text-primary) transition-colors duration-200"
+            className="font-mono text-xs text-(--accent-primary) hover:opacity-80 transition-opacity duration-120"
           >
             Demo →
           </a>
         )}
         <button
+          type="button"
           onClick={onSelect}
-          className="ml-auto text-[10px] sm:text-xs font-display font-semibold uppercase tracking-widest text-(--text-primary) bg-white/10 border border-(--border-subtle) hover:bg-white/20 px-3 py-1.5 rounded transition-all duration-300"
+          className="ml-auto text-xs font-medium text-(--text-primary) bg-(--bg-surface-elevated) border border-(--border-subtle) hover:border-(--border-bright) px-3 py-1.5 rounded transition-colors duration-120 cursor-pointer"
         >
-          Ler Case Study
+          Case Study
         </button>
       </div>
     </article>

@@ -58,33 +58,32 @@ export function ContactSection() {
   }
 
   return (
-    <section id="contact" className="relative z-10 py-24 px-4">
+    <section
+      id="contact"
+      className="relative z-10 max-w-[1200px] mx-auto px-6 py-16 md:py-20"
+    >
       <ScrollReveal>
-        <div className="max-w-2xl mx-auto">
-          <div className="text-center mb-12">
-            <span className="text-xs font-display uppercase tracking-widest text-(--accent-cyan) mb-4 block">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <span className="font-mono text-xs uppercase tracking-widest text-(--accent-primary) mb-3 block">
               Contato
             </span>
-            <h2 className="font-display font-bold text-3xl md:text-5xl text-(--text-primary) mb-4">
+            <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.04em] text-(--text-primary) mb-4">
               Vamos conversar
             </h2>
-            <p className="font-body text-(--text-secondary)">
+            <p className="text-[15px] text-(--text-secondary) leading-relaxed max-w-[42ch]">
               Aberto a oportunidades, freelas e colaborações. Me manda uma
               mensagem.
             </p>
             {whatsapp && (
-              <div className="mt-4 flex justify-center">
+              <div className="mt-6">
                 <a
                   href={`https://wa.me/${whatsapp.replace(/\D/g, "")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="
-                    inline-flex items-center gap-2 px-4 py-2 rounded-full border border-(--accent-cyan)/20 
-                    bg-(--accent-cyan)/5 hover:bg-(--accent-cyan)/10 text-xs font-display uppercase tracking-widest 
-                    text-(--accent-cyan) hover:shadow-[0_0_15px_rgba(0,209,255,0.2)] transition-all duration-300
-                  "
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded border border-(--border-subtle) bg-(--bg-surface) hover:border-(--border-bright) font-mono text-xs text-(--accent-primary) transition-colors duration-120"
                 >
-                  💬 Conversar direto no WhatsApp
+                  Conversar direto no WhatsApp →
                 </a>
               </div>
             )}
@@ -92,13 +91,13 @@ export function ContactSection() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex flex-col gap-4 bg-(--bg-card) backdrop-blur-md border border-(--border-subtle) rounded-2xl p-8"
+            className="lg:col-span-7 flex flex-col gap-4 bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 md:p-8"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="name"
-                  className="text-xs font-display uppercase tracking-widest text-(--text-muted)"
+                  className="font-mono text-xs uppercase tracking-wider text-(--text-muted)"
                 >
                   Nome
                 </label>
@@ -106,18 +105,19 @@ export function ContactSection() {
                   id="name"
                   name="name"
                   type="text"
+                  autoComplete="name"
                   required
                   value={formData.name}
                   onChange={handleChange}
                   placeholder="Seu nome"
-                  className="bg-(--bg-card) border border-(--border-subtle) rounded-lg px-4 py-3 text-sm font-body text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--accent-cyan)/50 transition-colors duration-200"
+                  className="bg-(--bg-surface-elevated) border border-(--border-subtle) rounded px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--border-bright) transition-colors duration-120"
                 />
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="email"
-                  className="text-xs font-display uppercase tracking-widest text-(--text-muted)"
+                  className="font-mono text-xs uppercase tracking-wider text-(--text-muted)"
                 >
                   Email
                 </label>
@@ -125,11 +125,12 @@ export function ContactSection() {
                   id="email"
                   name="email"
                   type="email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="seu@email.com"
-                  className="bg-(--bg-card) border border-(--border-subtle) rounded-lg px-4 py-3 text-sm font-body text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--accent-cyan)/50 transition-colors duration-200"
+                  className="bg-(--bg-surface-elevated) border border-(--border-subtle) rounded px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--border-bright) transition-colors duration-120"
                 />
               </div>
             </div>
@@ -137,7 +138,7 @@ export function ContactSection() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="message"
-                className="text-xs font-display uppercase tracking-widest text-(--text-muted)"
+                className="font-mono text-xs uppercase tracking-wider text-(--text-muted)"
               >
                 Mensagem
               </label>
@@ -149,14 +150,14 @@ export function ContactSection() {
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Olá Marcus, gostaria de..."
-                className="bg-(--bg-card) border border-(--border-subtle) rounded-lg px-4 py-3 text-sm font-body text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--accent-cyan)/50 transition-colors duration-200 resize-none"
+                className="bg-(--bg-surface-elevated) border border-(--border-subtle) rounded px-3.5 py-2.5 text-sm text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none focus:border-(--border-bright) transition-colors duration-120 resize-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={status === "sending" || status === "sent"}
-              className="mt-2 px-6 py-3 rounded-full bg-(--accent-cyan) text-[#050816] font-display font-semibold text-sm uppercase tracking-widest hover:shadow-[0_0_24px_4px_rgba(0,209,255,0.4)] disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300"
+              className="mt-2 self-start px-5 py-2.5 rounded bg-(--accent-primary) text-(--on-primary) font-medium text-sm hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity duration-120 cursor-pointer"
             >
               {status === "sent"
                 ? "✓ Enviado!"
