@@ -72,7 +72,7 @@ export function GitHubSection() {
               Foco no código atual. Consistência fala mais alto que palavras.
             </p>
           </div>
-          <div className="mb-8 bg-(--bg-surface) border border-(--border-subtle) rounded-md p-4">
+          <div className="mb-8 bg-(--bg-surface) border border-(--border-subtle) rounded-md p-4 md:p-6 overflow-x-auto">
             {!imgError ? (
               <img
                 src={`https://ghchart.rshah.org/${streakAccent}/${GITHUB_USERNAME}`}
@@ -81,11 +81,14 @@ export function GitHubSection() {
                 height={104}
                 loading="lazy"
                 decoding="async"
-                className={`w-full max-w-full rounded ${theme === "dark" ? "opacity-85" : "opacity-90"}`}
+                className="w-full min-w-[780px] rounded opacity-100"
                 style={
                   theme === "dark"
-                    ? { filter: "invert(0.88) hue-rotate(180deg)" }
-                    : undefined
+                    ? {
+                        filter:
+                          "invert(0.92) hue-rotate(180deg) saturate(1.6) contrast(1.1)",
+                      }
+                    : { filter: "saturate(1.25) contrast(1.05)" }
                 }
                 onError={() => setImgError(true)}
               />
