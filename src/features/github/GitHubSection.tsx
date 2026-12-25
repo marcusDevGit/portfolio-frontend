@@ -58,8 +58,8 @@ export function GitHubSection() {
       });
   }, []);
 
-  const streakAccent = theme === "light" ? "425b20" : "a9cf6a";
-  const streakText = theme === "light" ? "1e221b" : "efeee8";
+  // URL única evita caches divergentes no Heroku/CDN entre Dark e Light Mode
+  const streakStatsUrl = `https://github-readme-streak-stats.herokuapp.com/?user=${GITHUB_USERNAME}&theme=dark&hide_border=true&background=00000000&ring=a9cf6a&fire=a9cf6a&currStreakNum=efeee8&sideNums=efeee8&sideLabels=bbbeb3&currStreakLabel=a9cf6a&dates=8b9184&stroke=2f322e`;
 
   return (
     <section
@@ -113,13 +113,21 @@ export function GitHubSection() {
                 {/* GitHub Streak */}
                 <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex items-center justify-center">
                   <img
-                    src={`https://github-readme-streak-stats.herokuapp.com/?user=${GITHUB_USERNAME}&theme=${theme === "light" ? "default" : "dark"}&hide_border=true&background=00000000&ring=${streakAccent}&fire=${streakAccent}&currStreakNum=${streakText}`}
+                    src={streakStatsUrl}
                     alt="GitHub Streak Stats"
                     width={495}
                     height={195}
                     loading="lazy"
                     decoding="async"
                     className="w-full max-w-md opacity-95"
+                    style={
+                      theme === "light"
+                        ? {
+                            filter:
+                              "invert(0.92) hue-rotate(180deg) saturate(1.15) contrast(1.08)",
+                          }
+                        : undefined
+                    }
                   />
                 </div>
               </div>
