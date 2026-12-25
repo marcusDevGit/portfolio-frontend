@@ -96,6 +96,7 @@
     --heatmap-2: #516e2d;
     --heatmap-3: #7da642;
     --heatmap-4: #a9cf6a;
+    --heatmap-border: rgba(239, 238, 232, 0.06);
 }
 
 html {
@@ -198,9 +199,10 @@ body {
     --border-dark: rgba(30, 34, 27, 0.06);
 
     /* Heatmap GitHub (Light Editorial) */
-    --heatmap-0: #dedad0;
-    --heatmap-1: #cbd7b2;
-    --heatmap-2: #9db471;
-    --heatmap-3: #6c8b3d;
-    --heatmap-4: #425b20;
+    --heatmap-0: #d5d0c3;
+    --heatmap-1: #b4c98e;
+    --heatmap-2: #7fa049;
+    --heatmap-3: #517026;
+    --heatmap-4: #2f4614;
+    --heatmap-border: rgba(30, 34, 27, 0.1);
 }

@@ -179,7 +179,7 @@ export function ContributionHeatmap({
                       onFocus={() => setActiveDay(day)}
                       onBlur={() => setActiveDay(null)}
                       aria-label={`${getContributionLabel(day.count)} em ${formatDatePtBr(day.date)}`}
-                      className="aspect-square w-full rounded-[2px] border border-transparent hover:border-(--border-bright) focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-(--accent-primary) transition-transform duration-100 hover:scale-110 cursor-pointer"
+                      className="aspect-square w-full rounded-[2px] border border-(--heatmap-border) hover:border-(--border-bright) focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-(--accent-primary) transition-transform duration-100 hover:scale-110 cursor-pointer"
                       style={{ backgroundColor: LEVEL_COLORS[day.level] }}
                     />
                   );
@@ -196,7 +196,7 @@ export function ContributionHeatmap({
         {([0, 1, 2, 3, 4] as ContributionLevel[]).map((level) => (
           <span
             key={level}
-            className="w-2.5 h-2.5 rounded-[2px]"
+            className="w-2.5 h-2.5 rounded-[2px] border border-(--heatmap-border)"
             style={{ backgroundColor: LEVEL_COLORS[level] }}
             aria-hidden="true"
           />
