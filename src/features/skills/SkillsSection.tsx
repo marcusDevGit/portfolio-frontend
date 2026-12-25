@@ -8,7 +8,7 @@ type Skill = {
   icon?: string;
   lucideIcon?: LucideIcon;
   customSvg?: "gemini";
-  maskIcon?: string;
+  imgSrc?: string;
   colored?: boolean;
 };
 type SkillCategory = {
@@ -49,7 +49,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Docker", icon: "devicon-docker-plain", colored: true },
       { name: "AI", lucideIcon: Sparkles },
       { name: "Gemini", customSvg: "gemini" },
-      { name: "Antigravity", maskIcon: "/icons/antigravity.svg" },
+      { name: "Antigravity", imgSrc: "/icons/Antigravity-Icon.svg" },
     ],
   },
 ];
@@ -203,20 +203,14 @@ function SkillItem({ skill }: { skill: Skill }) {
             d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"
           />
         </svg>
-      ) : skill.maskIcon ? (
-        <span
+      ) : skill.imgSrc ? (
+        <img
+          src={skill.imgSrc}
+          alt=""
+          width={24}
+          height={24}
           aria-hidden="true"
-          className="w-6 h-6 bg-(--accent-primary) group-hover:scale-105 transition-transform duration-120"
-          style={{
-            WebkitMaskImage: `url(${skill.maskIcon})`,
-            maskImage: `url(${skill.maskIcon})`,
-            WebkitMaskSize: "contain",
-            maskSize: "contain",
-            WebkitMaskRepeat: "no-repeat",
-            maskRepeat: "no-repeat",
-            WebkitMaskPosition: "center",
-            maskPosition: "center",
-          }}
+          className="w-6 h-6 object-contain group-hover:scale-105 transition-transform duration-120"
         />
       ) : LucideIconComponent ? (
         <LucideIconComponent
