@@ -10,7 +10,8 @@ const NAV_LINKS = [
   { label: "Projetos", href: "#projects", index: "02" },
   { label: "Stack", href: "#skills", index: "03" },
   { label: "GitHub", href: "#github", index: "04" },
-  { label: "Contato", href: "#contact", index: "05" },
+  { label: "Evolução", href: "#timeline", index: "05" },
+  { label: "Contato", href: "#contact", index: "06" },
 ];
 
 export function Navbar() {
