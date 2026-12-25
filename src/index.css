@@ -89,6 +89,13 @@
     /* Glow sutil */
     --glow-cyan: 0 0 20px 4px rgba(169, 207, 106, 0.18);
     --glow-purple: 0 0 20px 4px rgba(169, 207, 106, 0.12);
+
+    /* Heatmap GitHub (Dark Editorial) */
+    --heatmap-0: #242824;
+    --heatmap-1: #344422;
+    --heatmap-2: #516e2d;
+    --heatmap-3: #7da642;
+    --heatmap-4: #a9cf6a;
 }
 
 html {
@@ -189,4 +196,11 @@ body {
     --border-subtle: #d3d2cb;
     --border-bright: #a8a9a0;
     --border-dark: rgba(30, 34, 27, 0.06);
+
+    /* Heatmap GitHub (Light Editorial) */
+    --heatmap-0: #dedad0;
+    --heatmap-1: #cbd7b2;
+    --heatmap-2: #9db471;
+    --heatmap-3: #6c8b3d;
+    --heatmap-4: #425b20;
 }

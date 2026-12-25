@@ -2,6 +2,10 @@ import { useThemeStore } from "../../shared/stores/useThemeStore";
 import { useEffect, useState } from "react";
 import { ScrollReveal } from "../../shared/components/motion/ScrollReveal";
 import { useCursorStore } from "../../shared/stores/useCursorStore";
+import {
+  ContributionHeatmap,
+  type GitHubContributions,
+} from "./ContributionHeatmap";
 
 const GITHUB_USERNAME = "marcusDevGit";
 
@@ -20,10 +24,12 @@ export function GitHubSection() {
   const [languages, setLanguages] = useState<{ name: string; count: number }[]>(
     [],
   );
+  const [contributions, setContributions] = useState<GitHubContributions | undefined>(
+    undefined,
+  );
   const [status, setStatus] = useState<
     "loading" | "error" | "success" | "idle"
   >("loading");
-  const [imgError, setImgError] = useState(false);
 
   const setHovering = useCursorStore((state) => state.setHovering);
   const theme = useThemeStore((state) => state.theme);
@@ -42,6 +48,9 @@ export function GitHubSection() {
         }
 
         setLanguages(data.languages.slice(0, 4));
+        if (data.contributions && Array.isArray(data.contributions.days)) {
+          setContributions(data.contributions);
+        }
         setStatus("success");
       })
       .catch(() => {
@@ -72,32 +81,7 @@ export function GitHubSection() {
               Foco no código atual. Consistência fala mais alto que palavras.
             </p>
           </div>
-          <div className="mb-8 bg-(--bg-surface) border border-(--border-subtle) rounded-md p-4 md:p-6 overflow-x-auto">
-            {!imgError ? (
-              <img
-                src={`https://ghchart.rshah.org/${streakAccent}/${GITHUB_USERNAME}`}
-                alt="Calendário de contribuições do GitHub de Marcus"
-                width={663}
-                height={104}
-                loading="lazy"
-                decoding="async"
-                className="w-full min-w-[780px] rounded opacity-100"
-                style={
-                  theme === "dark"
-                    ? {
-                        filter:
-                          "invert(0.92) hue-rotate(180deg) saturate(1.6) contrast(1.1)",
-                      }
-                    : { filter: "saturate(1.25) contrast(1.05)" }
-                }
-                onError={() => setImgError(true)}
-              />
-            ) : (
-              <div className="w-full rounded p-6 text-center text-sm text-(--text-muted)">
-                Gráfico de contribuições temporariamente indisponível.
-              </div>
-            )}
-          </div>
+          <ContributionHeatmap contributions={contributions} status={status} />
           {status === "loading" && (
             <div className="text-center font-mono text-xs text-(--text-muted) animate-pulse py-6">
               Sincronizando com o GitHub...
