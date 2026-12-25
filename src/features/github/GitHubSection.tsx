@@ -49,57 +49,75 @@ export function GitHubSection() {
       });
   }, []);
 
+  const streakAccent = theme === "light" ? "425b20" : "a9cf6a";
+  const streakText = theme === "light" ? "1e221b" : "efeee8";
+
   return (
-    <section id="github" className="relative z-10 py-24 px-4">
+    <section
+      id="github"
+      className="relative z-10 max-w-[1200px] mx-auto px-6 py-16 md:py-20 border-b border-(--border-subtle)"
+    >
       <ScrollReveal>
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <span className="text-xs font-display uppercase tracking-widest text-(--accent-cyan) mb-4 block">
-              Open Source
-            </span>
-            <h2 className="font-display font-bold text-3xl md:text-5xl text-(--text-primary) mb-4">
-              Engenharia Aberta
-            </h2>
-            <p className="font-body text-(--text-secondary) max-w-xl mx-auto">
+        <div>
+          <div className="mb-10 md:mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+            <div>
+              <span className="font-mono text-xs uppercase tracking-widest text-(--accent-primary) mb-3 block">
+                Open Source
+              </span>
+              <h2 className="font-display font-semibold text-3xl md:text-4xl tracking-[-0.04em] text-(--text-primary)">
+                Engenharia Aberta
+              </h2>
+            </div>
+            <p className="text-[15px] text-(--text-secondary) max-w-md">
               Foco no código atual. Consistência fala mais alto que palavras.
             </p>
           </div>
-          <div className="mb-10">
+          <div className="mb-8 bg-(--bg-surface) border border-(--border-subtle) rounded-md p-4 md:p-6 overflow-x-auto">
             {!imgError ? (
               <img
-                src={`https://ghchart.rshah.org/${GITHUB_USERNAME}`}
+                src={`https://ghchart.rshah.org/${streakAccent}/${GITHUB_USERNAME}`}
                 alt="Calendário de contribuições do GitHub de Marcus"
+                width={663}
+                height={104}
                 loading="lazy"
                 decoding="async"
-                className="w-full max-w-full rounded-xl border border-(--border-subtle) opacity-90"
+                className="w-full min-w-[780px] rounded opacity-100"
+                style={
+                  theme === "dark"
+                    ? {
+                        filter:
+                          "invert(0.92) hue-rotate(180deg) saturate(1.6) contrast(1.1)",
+                      }
+                    : { filter: "saturate(1.25) contrast(1.05)" }
+                }
                 onError={() => setImgError(true)}
               />
             ) : (
-              <div className="w-full rounded-2xl border border-(--border-subtle) bg-(--bg-card) p-8 text-center">
+              <div className="w-full rounded p-6 text-center text-sm text-(--text-muted)">
                 Gráfico de contribuições temporariamente indisponível.
               </div>
             )}
           </div>
           {status === "loading" && (
-            <div className="text-center text-zinc-500 animate-pulse">
+            <div className="text-center font-mono text-xs text-(--text-muted) animate-pulse py-6">
               Sincronizando com o GitHub...
             </div>
           )}
 
           {status === "success" && (
-            <div className="flex flex-col gap-8">
+            <div className="flex flex-col gap-6">
               {/* Linha Superior: Stack e Streak (Lado a lado no Desktop) */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Stack Principal */}
-                <div className="bg-white/2 border border-white/5 rounded-2xl p-6 flex flex-col justify-center">
-                  <h3 className="font-display text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 text-center">
+                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex flex-col justify-center">
+                  <h3 className="font-mono text-xs text-(--text-muted) uppercase tracking-widest mb-5">
                     Stack Principal Atual
                   </h3>
-                  <div className="space-y-4 max-w-xs mx-auto w-full">
+                  <div className="space-y-3 w-full">
                     {languages.map((lang) => (
                       <div
                         key={lang.name}
-                        className="flex justify-between items-center border-b border-white/5 pb-2"
+                        className="flex justify-between items-center border-b border-(--border-subtle) last:border-0 pb-2 last:pb-0"
                       >
                         <span className="text-(--text-primary) font-mono text-sm">
                           {lang.name}
@@ -109,44 +127,46 @@ export function GitHubSection() {
                   </div>
                 </div>
                 {/* GitHub Streak */}
-                <div className="bg-white/2 border border-white/5 rounded-2xl p-6 flex items-center justify-center">
+                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex items-center justify-center">
                   <img
-                    src={`https://github-readme-streak-stats.herokuapp.com/?user=${GITHUB_USERNAME}&theme=${theme === "light" ? "default" : "dark"}&hide_border=true&background=00000000&ring=00D1FF&fire=00D1FF&currStreakNum=${theme === "light" ? "1e293b" : "ffffff"}`}
+                    src={`https://github-readme-streak-stats.herokuapp.com/?user=${GITHUB_USERNAME}&theme=${theme === "light" ? "default" : "dark"}&hide_border=true&background=00000000&ring=${streakAccent}&fire=${streakAccent}&currStreakNum=${streakText}`}
                     alt="GitHub Streak Stats"
+                    width={495}
+                    height={195}
                     loading="lazy"
                     decoding="async"
-                    className="w-full max-w-md opacity-90"
+                    className="w-full max-w-md opacity-95"
                   />
                 </div>
               </div>
               {/* Linha Inferior: Últimos Commits (2 no desktop, 1 no mobile) */}
-              <div className="bg-white/2 border border-white/5 rounded-2xl p-6 sm:p-8 flex flex-col min-h-[280px] sm:min-h-[320px] justify-between">
-                <h3 className="font-display text-sm font-bold text-zinc-400 uppercase tracking-widest mb-6 text-center">
+              <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex flex-col justify-between">
+                <h3 className="font-mono text-xs text-(--text-muted) uppercase tracking-widest mb-5">
                   Últimos Commits
                 </h3>
                 {recentRepos.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1">
                     {recentRepos.map((repo, index) => (
                       <a
                         key={repo.id}
                         href={repo.html_url}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         onMouseEnter={() => setHovering(true)}
                         onMouseLeave={() => setHovering(false)}
-                        className={`group w-full p-6 sm:p-8 rounded-xl border border-(--border-subtle) bg-(--bg-card) hover:bg-(--bg-card) hover:border-(--accent-cyan)/50 transition-all flex-col justify-between ${
+                        className={`group w-full p-5 rounded border border-(--border-subtle) bg-(--bg-surface-elevated) hover:border-(--border-bright) transition-colors flex-col justify-between ${
                           index > 0 ? "hidden md:flex" : "flex"
                         }`}
                       >
-                        <h4 className="text-(--text-primary) font-bold text-xl mb-3 group-hover:text-(--accent-cyan) transition-colors">
+                        <h4 className="text-(--text-primary) font-display font-semibold text-base mb-2 group-hover:text-(--accent-primary) transition-colors">
                           {repo.name}
                         </h4>
-                        <p className="text-sm text-zinc-500 line-clamp-3 mb-6 flex-1">
+                        <p className="text-sm text-(--text-secondary) line-clamp-3 mb-4 flex-1">
                           {repo.description ||
                             "Desenvolvimento ativo. Acesse para ver o código fonte."}
                         </p>
-                        <div className="flex items-center justify-between text-xs font-mono text-zinc-400 pt-4 border-t border-white/5">
-                          <span className="text-(--accent-cyan)">
+                        <div className="flex items-center justify-between text-xs font-mono text-(--text-muted) pt-3 border-t border-(--border-subtle)">
+                          <span className="text-(--accent-primary)">
                             {repo.language || "Code"}
                           </span>
                           <span>⭐ {repo.stargazers_count}</span>
@@ -155,7 +175,7 @@ export function GitHubSection() {
                     ))}
                   </div>
                 ) : (
-                  <div className="flex-1 flex items-center justify-center text-zinc-500 text-sm">
+                  <div className="flex-1 flex items-center justify-center text-(--text-muted) text-sm">
                     Nenhum repositório público recente.
                   </div>
                 )}
@@ -163,12 +183,12 @@ export function GitHubSection() {
             </div>
           )}
 
-          <div className="text-center mt-10">
+          <div className="mt-8">
             <a
               href={`https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-(--border-subtle) text-(--text-primary) font-display font-semibold text-sm uppercase tracking-widest hover:border-(--accent-cyan)/50 hover:text-(--text-primary) transition-all duration-300"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded border border-(--border-subtle) bg-(--bg-surface) text-(--text-primary) font-medium text-sm hover:border-(--border-bright) transition-colors duration-120"
             >
               Ver perfil completo
               <span aria-hidden="true">→</span>

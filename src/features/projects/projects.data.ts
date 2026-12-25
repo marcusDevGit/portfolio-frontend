@@ -16,6 +16,23 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    title: "English Checks Desktop",
+    description:
+      "Aplicativo desktop Windows para estudo ativo de inglês com pronúncia/IPA por áudio real, correção de escrita, trilhas CEFR (A2–C1), revisão espaçada (FSRS), Listening Studio e Pomodoro no System Tray (Ctrl+Shift+E).",
+    stack: [
+      "Electron",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "SQLite",
+      "Drizzle ORM",
+      "Zod",
+      "Gemini AI",
+    ],
+    github: "https://github.com/marcusDevGit/english-check-desktop",
+    highlight: true,
+  },
+  {
     title: "Expense Tracker App",
     description:
       "Sistema completo de controle financeiro pessoal, desenvolvido com uma arquitetura moderna, escalável e segura.",

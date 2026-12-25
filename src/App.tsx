@@ -10,6 +10,7 @@ import { AboutSection } from "./features/about/AboutSection";
 import { ProjectsSection } from "./features/projects/ProjectsSection";
 import { SkillsSection } from "./features/skills/SkillsSection";
 import { GitHubSection } from "./features/github/GitHubSection";
+import { TimelineSection } from "./features/timeline/TimelineSection";
 import { ContactSection } from "./features/contact/ContactSection";
 import { TerminalSection } from "./features/terminal/TerminalSection";
 import { useTerminalStore } from "./shared/stores/useTerminalStore";
@@ -140,12 +141,13 @@ function App() {
         )}
         <Navbar />
 
-        <main className="relative z-10 pt-20 md:pt-28 text-center">
+        <main className="relative z-10">
           <HeroSection />
           <AboutSection />
           <ProjectsSection />
           <SkillsSection />
           <GitHubSection />
+          <TimelineSection />
           <ContactSection />
         </main>
         <Footer />

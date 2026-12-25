@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @font-face {
     font-family: 'Geist';
     src: url('/fonts/Geist-Variable.woff2') format('woff2');
@@ -18,46 +16,79 @@
 
 @import "tailwindcss";
 
-
-
 @theme {
-    --color-background: #141218;
-    --color-surface: #141218;
-    --color-surface-container: #211f24;
-    --color-primary: #00D1FF;
-    --color-primary-soft: #cfbcff;
-    --color-aurora-purple: #7000FF;
-    --color-aurora-cyan: #00D1FF;
-    --color-on-surface: #e6e0e9;
-    --color-on-surface-variant: #cbc4d2;
+    /* Paleta Editorial (mapeada para CSS vars dinâmicas Dark/Light) */
+    --color-background: var(--bg-base);
+    --color-surface: var(--bg-surface);
+    --color-surface-container: var(--bg-surface-elevated);
+    --color-surface-elevated: var(--bg-surface-elevated);
+    --color-primary: var(--accent-primary);
+    --color-on-primary: var(--on-primary);
+    --color-primary-soft: var(--accent-soft);
+    --color-on-surface: var(--text-primary);
+    --color-on-surface-variant: var(--text-secondary);
+    --color-text-muted: var(--text-muted);
+    --color-border-subtle: var(--border-subtle);
+    --color-border-strong: var(--border-bright);
+    --color-scrim: var(--scrim);
+
+    /* Compatibilidade temporária com utilitários existentes até Fase 2–4 */
+    --color-aurora-purple: var(--accent-purple);
+    --color-aurora-cyan: var(--accent-cyan);
+
+    /* Tipografia self-hosted (sem dependência externa do Google Fonts) */
     --font-display: 'Geist', sans-serif;
-    --font-body: 'Inter', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
-    --shadow-glow-cyan: 0 0 20px 4px rgba(0, 209, 255, 0.35);
-    --shadow-glow-purple: 0 0 20px 4px rgba(112, 0, 255, 0.25);
+    --font-headline: 'Geist', sans-serif;
+    --font-body: 'Geist', sans-serif;
+    --font-label: 'Geist', sans-serif;
+    --font-mono: 'GeistMono', monospace;
+
+    /* Raios de borda do Design System */
+    --radius-xs: 4px;
+    --radius-sm: 5px;
+    --radius-md: 8px;
+
+    /* Movimento e transições */
+    --ease-state-change: ease-out;
+    --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+    --ease-surface-exit: cubic-bezier(0.3, 0, 1, 1);
+
+    /* Sombras discretas (compatibilidade) */
+    --shadow-glow-cyan: 0 0 20px 4px rgba(169, 207, 106, 0.18);
+    --shadow-glow-purple: 0 0 20px 4px rgba(169, 207, 106, 0.12);
 }
 
 :root {
-    /* Fundos */
-    --bg-base: #050816;
-    --bg-surface: #141218;
-    --bg-card: rgba(11, 16, 32, 0.6);
-    --bg-card-solid: #211f24;
+    /* ── Dark Mode (Padrão Editorial — Stitch phelyp.dev) ── */
+    --bg-base: #141614;
+    --bg-surface: #1b1e1b;
+    --bg-surface-elevated: #222622;
+    --bg-card: rgba(27, 30, 27, 0.85);
+    --bg-card-solid: #222622;
+    --scrim: #0d0e0d;
+
     /* Texto */
-    --text-primary: #e6e0e9;
-    --text-secondary: #cbc4d2;
-    --text-muted: #948e9c;
-    /* Acento */
-    --accent-cyan: #00D1FF;
-    --accent-purple: #7000FF;
-    --accent-soft: #cfbcff;
+    --text-primary: #efeee8;
+    --text-secondary: #bbbeb3;
+    --text-muted: #8b9184;
+
+    /* Acento Editorial */
+    --accent-primary: #a9cf6a;
+    --on-primary: #141614;
+    --accent-soft: #c5e096;
+
+    /* Aliases de compatibilidade (migrados gradualmente nas Fases 2–4) */
+    --accent-cyan: #a9cf6a;
+    --accent-purple: #8b9184;
+
     /* Bordas */
-    --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-bright: rgba(255, 255, 255, 0.15);
-    --border-dark: rgba(255, 255, 255, 0.05);
-    /* Glow */
-    --glow-cyan: 0 0 20px 4px rgba(0, 209, 255, 0.25);
-    --glow-purple: 0 0 20px 4px rgba(112, 0, 255, 0.25);
+    --border-subtle: #2f322e;
+    --border-bright: #4f524c;
+    --border-dark: rgba(239, 238, 232, 0.06);
+
+    /* Glow sutil */
+    --glow-cyan: 0 0 20px 4px rgba(169, 207, 106, 0.18);
+    --glow-purple: 0 0 20px 4px rgba(169, 207, 106, 0.12);
 }
 
 html {
@@ -67,16 +98,16 @@ html {
 body {
     background-color: var(--bg-base);
     color: var(--text-primary);
-    font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-family: 'Geist', sans-serif;
+    font-size: 15px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
 }
 
 /* ── Seleção de texto estilizada ─────────────────────── */
 ::selection {
-    background: rgba(0, 209, 255, 0.2);
-    color: #fff;
+    background: var(--accent-primary);
+    color: var(--on-primary);
 }
 
 /* ── Scrollbar customizada ───────────────────────────── */
@@ -85,7 +116,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--bg-surface);
+    background: var(--bg-base);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -93,7 +124,7 @@ body {
     border-radius: 3px;
 }
 
-/* ── Utilitários de glassmorphism ────────────────────── */
+/* ── Utilitário de superfície elevada ────────────────── */
 .glass {
     background: var(--bg-card);
     backdrop-filter: blur(12px);
@@ -101,7 +132,7 @@ body {
     border: 1px solid var(--border-subtle);
 }
 
-/* ── Glow animado (background atmospherico) ─────────── */
+/* ── Background atmosférico editorial (sutil) ────────── */
 .aurora-bg::before {
     content: '';
     position: fixed;
@@ -109,12 +140,11 @@ body {
     left: -20%;
     width: 60%;
     height: 60%;
-    background: radial-gradient(circle, rgba(112, 0, 255, 0.12) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(169, 207, 106, 0.05) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
     transform: translateZ(0);
     will-change: transform;
-    
 }
 
 .aurora-bg::after {
@@ -124,27 +154,39 @@ body {
     right: -20%;
     width: 60%;
     height: 60%;
-    background: radial-gradient(circle, rgba(0, 209, 255, 0.10) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(139, 145, 132, 0.05) 0%, transparent 70%);
     pointer-events: none;
     z-index: 0;
     transform: translateZ(0);
     will-change: transform;
 }
-/* ── MODO CLARO (THEME SWITCHER) ────────────────────────── */
+
+/* ── Light Mode (Editorial Parchment — Stitch phelyp.dev) ── */
 .light {
     /* Fundos */
-    --bg-base: #f8f9fa; /* Gelo premium */
-    --bg-surface: #ffffff;
-    --bg-card: rgba(255, 255, 255, 0.7);
-    --bg-card-solid: #f1f5f9;
-    
+    --bg-base: #f4f2eb;
+    --bg-surface: #ebe8de;
+    --bg-surface-elevated: #faf9f4;
+    --bg-card: rgba(250, 249, 244, 0.85);
+    --bg-card-solid: #faf9f4;
+    --scrim: #1e221b;
+
     /* Texto */
-    --text-primary: #1e293b;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
-    
+    --text-primary: #1e221b;
+    --text-secondary: #4a5244;
+    --text-muted: #666e5e;
+
+    /* Acento Editorial */
+    --accent-primary: #425b20;
+    --on-primary: #faf9f4;
+    --accent-soft: #5f7a38;
+
+    /* Aliases de compatibilidade */
+    --accent-cyan: #425b20;
+    --accent-purple: #666e5e;
+
     /* Bordas */
-    --border-subtle: rgba(0, 0, 0, 0.08);
-    --border-bright: rgba(0, 0, 0, 0.15);
-    --border-dark: rgba(0, 0, 0, 0.05);
+    --border-subtle: #d3d2cb;
+    --border-bright: #a8a9a0;
+    --border-dark: rgba(30, 34, 27, 0.06);
 }
