@@ -228,18 +228,17 @@ GitHub:   https://github.com/marcusDevGit
 LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
 
       case "neofetch":
-        return `   .---.          visitor@marcus-system
+        return `   .---.          visitor@phelyp.dev
   /     \\         ---------------------
-  \\.---./          OS: MarcusOS v1.0
-  |  💻 |          Host: portfolio-v1
-  |     |          Uptime: 2 min (simulado)
-  '---'            Shell: react-terminal-sh
-                   Display: 1920x1080 (Responsive)
-                   Theme: Glassmorphism Cinematic
+  \\.---./          OS: phelyp.dev Editorial v4.0
+  |  💻 |          Host: portfolio-frontend
+  |     |          Shell: react-terminal-sh
+  '---'            Fonts: Geist + Geist Mono
+                   Theme: Editorial Dark / Light
+                   Projects: ${PROJECTS.length} em produção/portfólio
                    Zustand: Active
                    Prisma Client: Connected
-                   CPU: React Engine v19
-                   Memory: 256MB / 16GB`;
+                   Engine: React v19 + Express v5`;
 
       case "clear":
         return "CLEAR_SCREEN";
@@ -272,7 +271,7 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={close}
-            className="absolute inset-0 bg-(--scrim)/70 backdrop-blur-sm cursor-pointer"
+            className="absolute inset-0 bg-(--scrim)/90 cursor-pointer"
           />
           {/* Janela do Terminal */}
           <m.div
@@ -284,39 +283,47 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
             exit={{ opacity: 0, scale: 0.98, y: 12 }}
             transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
             onClick={focusInput}
-            className="relative w-full max-w-3xl h-120 flex flex-col rounded-md overflow-hidden bg-[#141614] border border-[#4f524c] shadow-2xl text-[#a9cf6a] font-mono text-[13px]"
+            className="relative w-full max-w-3xl h-[75vh] sm:h-120 flex flex-col rounded-md overflow-hidden bg-(--bg-surface-elevated) border border-(--border-bright) shadow-2xl text-(--accent-primary) font-mono text-[13px]"
           >
             {/* Barra superior de Cabeçalho */}
-            <div className="flex items-center justify-between px-4 py-2.5 bg-[#1b1e1b] border-b border-[#2f322e] select-none">
+            <div className="flex items-center justify-between gap-3 px-4 py-2.5 bg-(--bg-surface) border-b border-(--border-subtle) select-none">
               <div className="flex items-center gap-2">
-                <TerminalIcon size={14} className="text-[#a9cf6a]" />
-                <span className="text-xs text-[#bbbeb3] font-medium">
+                <TerminalIcon size={14} className="text-(--accent-primary)" />
+                <span className="text-xs text-(--text-secondary) font-medium">
                   visitor@phelyp.dev: ~
                 </span>
               </div>
-              <button
-                type="button"
-                aria-label="Fechar Terminal"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  close();
-                }}
-                className="p-1 rounded text-[#8b9184] hover:text-[#efeee8] hover:bg-[#222622] transition-colors cursor-pointer"
-              >
-                <X size={15} />
-              </button>
+              <div className="flex items-center gap-3">
+                <span className="hidden sm:inline font-mono text-[11px] text-(--text-muted)">
+                  Ctrl+` · Esc para fechar
+                </span>
+                <button
+                  type="button"
+                  aria-label="Fechar Terminal"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    close();
+                  }}
+                  className="p-1 rounded border border-(--border-subtle) text-(--text-muted) hover:text-(--text-primary) hover:border-(--border-bright) transition-colors cursor-pointer"
+                >
+                  <X size={14} />
+                </button>
+              </div>
             </div>
             {/* Corpo do Terminal (Logs) */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {history.map((line, idx) => (
                 <div key={idx} className="whitespace-pre-wrap leading-relaxed">
                   {line.type === "input" ? (
-                    <p className="text-[#bbbeb3]">
-                      <span className="text-[#a9cf6a]">visitor@phelyp</span>:
-                      <span className="text-[#8b9184]">~</span>$ {line.text}
+                    <p className="text-(--text-secondary)">
+                      <span className="text-(--accent-primary)">
+                        visitor@phelyp
+                      </span>
+                      :<span className="text-(--text-muted)">~</span>${" "}
+                      {line.text}
                     </p>
                   ) : (
-                    <pre className="font-mono text-[#efeee8] whitespace-pre-wrap">
+                    <pre className="font-mono text-(--text-primary) whitespace-pre-wrap">
                       {line.text}
                     </pre>
                   )}
@@ -327,10 +334,10 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
             {/* Linha de Prompt Ativo */}
             <form
               onSubmit={handleCommandSubmit}
-              className="flex items-center gap-2 px-4 py-3 bg-[#1b1e1b] border-t border-[#2f322e]"
+              className="flex items-center gap-2 px-4 py-3 bg-(--bg-surface) border-t border-(--border-subtle)"
             >
-              <span className="text-[#a9cf6a] select-none shrink-0">
-                visitor@phelyp:~$
+              <span className="text-(--accent-primary) select-none shrink-0">
+                <span className="hidden sm:inline">visitor@phelyp:</span>~$
               </span>
               <input
                 ref={inputRef}
@@ -340,7 +347,8 @@ LinkedIn: https://www.linkedin.com/in/marcus25-dev/`;
                 aria-label="Comando do terminal"
                 value={inputVal}
                 onChange={(e) => setInputVal(e.target.value)}
-                className="flex-1 bg-transparent border-none text-[#efeee8] focus:outline-hidden font-mono"
+                placeholder="help, projects, status..."
+                className="flex-1 min-w-0 bg-transparent border-none text-(--text-primary) placeholder:text-(--text-muted) focus:outline-hidden font-mono"
                 autoComplete="off"
                 autoCorrect="off"
                 autoCapitalize="off"

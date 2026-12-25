@@ -108,11 +108,32 @@ export function MatrixRain() {
   if (!isMatrixActive) return null;
 
   return (
-    <canvas
-      ref={canvasRef}
-      className={`fixed inset-0 z-0 pointer-events-none transition-opacity duration-500 ${
-        theme === "light" ? "bg-[#f4f2eb]/95" : "bg-[#141614]/95"
-      }`}
-    />
+    <>
+      <canvas
+        ref={canvasRef}
+        className="fixed inset-0 z-0 pointer-events-none opacity-45 transition-opacity duration-500"
+      />
+      <div
+        role="status"
+        className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 flex items-center justify-between sm:justify-start gap-3 px-4 py-2.5 rounded-md bg-(--bg-surface-elevated) border border-(--accent-primary) text-(--text-primary) shadow-lg"
+      >
+        <div className="flex items-center gap-2.5">
+          <span
+            className="w-2 h-2 rounded-full bg-(--accent-primary) shrink-0"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-xs">
+            Modo Hacker ativo
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => useEasterEggStore.getState().setMatrixActive(false)}
+          className="px-2.5 py-1 rounded-xs border border-(--border-bright) bg-(--bg-surface) font-mono text-[11px] text-(--accent-primary) hover:border-(--accent-primary) transition-colors cursor-pointer"
+        >
+          Sair (ESC)
+        </button>
+      </div>
+    </>
   );
 }

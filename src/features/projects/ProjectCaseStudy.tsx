@@ -53,7 +53,7 @@ export function ProjectCaseStudyModal({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 bg-(--scrim)/70 backdrop-blur-sm cursor-pointer"
+            className="absolute inset-0 bg-(--scrim)/90 cursor-pointer"
           />
           <m.div
             role="dialog"
@@ -63,9 +63,9 @@ export function ProjectCaseStudyModal({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.18, ease: [0.2, 0, 0, 1] }}
-            className="relative w-full max-w-3xl bg-(--bg-surface) border border-(--border-bright) rounded-md shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
+            className="relative w-full max-w-4xl bg-(--bg-surface) border border-(--border-bright) rounded-md shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
           >
-            <div className="flex items-start justify-between gap-4 p-6 border-b border-(--border-subtle)">
+            <div className="flex items-start justify-between gap-4 p-4 sm:p-6 border-b border-(--border-subtle)">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-widest text-(--accent-primary) mb-1.5 block">
                   Estudo de Caso
@@ -96,7 +96,7 @@ export function ProjectCaseStudyModal({
               </button>
             </div>
 
-            <div className="p-6 overflow-y-auto text-(--text-secondary) space-y-7 scroll-smooth">
+            <div className="p-4 sm:p-6 overflow-y-auto text-(--text-secondary) space-y-6 sm:space-y-7 scroll-smooth">
               {project.screenshots && project.screenshots.length > 0 && (
                 <section aria-label="Galeria de telas">
                   <h3 className="font-mono text-[11px] font-medium tracking-widest text-(--text-muted) uppercase mb-3">
@@ -217,7 +217,7 @@ export function ProjectCaseStudyModal({
               )}
             </div>
             {/* Footer Fixo */}
-            <div className="p-5 border-t border-(--border-subtle) flex flex-col sm:flex-row gap-3 bg-(--bg-surface-elevated)">
+            <div className="p-4 sm:p-5 border-t border-(--border-subtle) flex flex-col sm:flex-row gap-3 bg-(--bg-surface-elevated)">
               {project.demoUrl && (
                 <a
                   href={project.demoUrl}

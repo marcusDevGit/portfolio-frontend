@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
+import { Sparkles, type LucideIcon } from "lucide-react";
 import { ScrollReveal } from "../../shared/components/motion/ScrollReveal";
 import { useProfileStore } from "../../shared/stores/useProfileStore";
 
 type Skill = {
   name: string;
-  icon: string;
+  icon?: string;
+  lucideIcon?: LucideIcon;
+  customSvg?: "gemini";
+  maskIcon?: string;
   colored?: boolean;
 };
 type SkillCategory = {
@@ -43,6 +47,9 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Git", icon: "devicon-git-plain", colored: true },
       { name: "GitHub", icon: "devicon-github-original", colored: false },
       { name: "Docker", icon: "devicon-docker-plain", colored: true },
+      { name: "AI", lucideIcon: Sparkles },
+      { name: "Gemini", customSvg: "gemini" },
+      { name: "Antigravity", maskIcon: "/icons/antigravity.svg" },
     ],
   },
 ];
@@ -180,11 +187,48 @@ function SkillCategoryCard({ category }: { category: SkillCategory }) {
 }
 
 function SkillItem({ skill }: { skill: Skill }) {
+  const LucideIconComponent = skill.lucideIcon;
   return (
     <div className="group flex flex-col items-center gap-2 p-3 rounded border border-transparent hover:border-(--border-subtle) hover:bg-(--bg-surface-elevated) transition-colors duration-120 cursor-default">
-      <i
-        className={`${skill.icon} ${skill.colored ? "colored" : "text-(--text-secondary)"} text-2xl group-hover:scale-105 transition-transform duration-120`}
-      />
+      {skill.customSvg === "gemini" ? (
+        <svg
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          aria-hidden="true"
+          className="text-(--accent-primary) group-hover:scale-105 transition-transform duration-120"
+        >
+          <path
+            fill="currentColor"
+            d="M12 0C12 6.627 17.373 12 24 12C17.373 12 12 17.373 12 24C12 17.373 6.627 12 0 12C6.627 12 12 6.627 12 0Z"
+          />
+        </svg>
+      ) : skill.maskIcon ? (
+        <span
+          aria-hidden="true"
+          className="w-6 h-6 bg-(--accent-primary) group-hover:scale-105 transition-transform duration-120"
+          style={{
+            WebkitMaskImage: `url(${skill.maskIcon})`,
+            maskImage: `url(${skill.maskIcon})`,
+            WebkitMaskSize: "contain",
+            maskSize: "contain",
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+          }}
+        />
+      ) : LucideIconComponent ? (
+        <LucideIconComponent
+          size={24}
+          aria-hidden="true"
+          className="text-(--accent-primary) group-hover:scale-105 transition-transform duration-120"
+        />
+      ) : (
+        <i
+          className={`${skill.icon} ${skill.colored ? "colored" : "text-(--text-secondary)"} text-2xl group-hover:scale-105 transition-transform duration-120`}
+        />
+      )}
       <span className="text-[11px] font-mono text-(--text-muted) text-center leading-tight group-hover:text-(--text-primary) transition-colors duration-120">
         {skill.name}
       </span>
