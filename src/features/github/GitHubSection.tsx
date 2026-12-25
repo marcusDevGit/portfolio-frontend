@@ -21,9 +21,9 @@ type GitHubRepo = {
 
 export function GitHubSection() {
   const [recentRepos, setRecentRepos] = useState<GitHubRepo[]>([]);
-  const [languages, setLanguages] = useState<{ name: string; count: number }[]>(
-    [],
-  );
+  const [languages, setLanguages] = useState<
+    { name: string; count: number; percentage?: number }[]
+  >([]);
   const [contributions, setContributions] = useState<GitHubContributions | undefined>(
     undefined,
   );
@@ -47,7 +47,7 @@ export function GitHubSection() {
           setRecentRepos(data.repos.slice(0, 2));
         }
 
-        setLanguages(data.languages.slice(0, 4));
+        setLanguages(data.languages.slice(0, 5));
         if (data.contributions && Array.isArray(data.contributions.days)) {
           setContributions(data.contributions);
         }
@@ -90,28 +90,42 @@ export function GitHubSection() {
 
           {status === "success" && (
             <div className="flex flex-col gap-6">
-              {/* Linha Superior: Stack e Streak (Lado a lado no Desktop) */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {/* Linha Superior: Stack e Streak (Lado a lado em Tablet e Desktop) */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Stack Principal */}
-                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex flex-col justify-center">
-                  <h3 className="font-mono text-xs text-(--text-muted) uppercase tracking-widest mb-5">
+                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-5 md:p-6 flex flex-col justify-center">
+                  <h3 className="font-mono text-xs text-(--text-muted) uppercase tracking-widest mb-4">
                     Stack Principal Atual
                   </h3>
                   <div className="space-y-3 w-full">
-                    {languages.map((lang) => (
-                      <div
-                        key={lang.name}
-                        className="flex justify-between items-center border-b border-(--border-subtle) last:border-0 pb-2 last:pb-0"
-                      >
-                        <span className="text-(--text-primary) font-mono text-sm">
-                          {lang.name}
-                        </span>
-                      </div>
-                    ))}
+                    {languages.map((lang) => {
+                      const pct =
+                        typeof lang.percentage === "number" ? lang.percentage : null;
+                      return (
+                        <div key={lang.name} className="space-y-1.5">
+                          <div className="flex justify-between items-center text-sm font-mono">
+                            <span className="text-(--text-primary)">{lang.name}</span>
+                            {pct !== null && (
+                              <span className="text-xs text-(--text-muted)">
+                                {pct.toFixed(1)}%
+                              </span>
+                            )}
+                          </div>
+                          {pct !== null && (
+                            <div className="h-1.5 w-full rounded-full bg-(--bg-surface-elevated) overflow-hidden">
+                              <div
+                                className="h-full rounded-full bg-(--accent-primary) transition-all duration-300"
+                                style={{ width: `${Math.min(100, Math.max(pct, 2))}%` }}
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
                 {/* GitHub Streak */}
-                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-6 flex items-center justify-center">
+                <div className="bg-(--bg-surface) border border-(--border-subtle) rounded-md p-5 md:p-6 flex items-center justify-center">
                   <img
                     src={streakStatsUrl}
                     alt="GitHub Streak Stats"
